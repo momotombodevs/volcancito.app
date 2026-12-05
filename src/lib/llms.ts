@@ -1,5 +1,5 @@
-import { faq, legal, modules, parentPoints } from './content';
-import { absoluteUrl as link, pages, site } from './site';
+import { faq, helpIntro, helpTopics, legal, modules, parentPoints } from './content';
+import { absoluteUrl as link, availableStores, pages, prelaunchNotice, site } from './site';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -10,13 +10,16 @@ const summary = (updated: string) => [
   '',
   `Actualizado: ${updated}`,
   '',
-  `${site.name} es una app educativa gratis para iPhone, iPad y Android, hecha en Nicaragua por ${site.studio.name}. Ayuda a niñas y niños de 3 a 8 años a aprender a leer, escribir y contar con rondas cortas de cinco preguntas, dibujos y voz en cada palabra. No tiene anuncios ni compras dentro de la app, y funciona sin internet. Sale muy pronto en App Store y Google Play.`,
+  `${site.studio.name} hace Volcancito en Nicaragua. Los niños practican con vocales, trazos y oraciones. Los juegos que ya están en el teléfono funcionan sin conexión. La app es gratis y no tiene anuncios ni compras.`,
+  availableStores.length
+    ? availableStores.map((store) => `[${store.name}](${store.url})`).join(' · ')
+    : prelaunchNotice,
   '',
   '## Juegos',
   '',
   ...modules.map((item) => `- ${item.name}`),
   '',
-  '## Para padres',
+  '## Tiempo de juego y perfiles',
   '',
   ...parentPoints.map((point) => `- ${point.title}: ${point.body}`),
   '',
@@ -40,6 +43,11 @@ export const llmsFullTxt = (updated = today()) =>
     '## Preguntas frecuentes',
     '',
     ...faq.flatMap((item) => [`### ${item.q}`, '', item.a, '']),
+    '## Ayuda',
+    '',
+    helpIntro,
+    '',
+    ...helpTopics.flatMap((item) => [`### ${item.q}`, '', item.a, '']),
     '## Privacidad (resumen)',
     '',
     ...legal.privacy.summary.map((line) => `- ${line}`),

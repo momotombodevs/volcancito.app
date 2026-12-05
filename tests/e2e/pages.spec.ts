@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { site } from '../../src/lib/site';
 
 const routes = [
   { path: '/', heading: 'Su primera app para leer, con palabras de Nicaragua' },
@@ -20,6 +21,14 @@ for (const route of routes) {
     expect(response?.status()).toBe(200);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(route.heading);
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    const title = route.path === '/' ? site.title : `${route.heading} · ${site.name}`;
+    const socialTitle = route.path === '/' ? site.homeSocialTitle : title;
+    await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', socialTitle);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+      'content',
+      socialTitle,
+    );
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );

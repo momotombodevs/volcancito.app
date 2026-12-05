@@ -2,8 +2,9 @@ export const site = {
   name: 'Volcancito',
   url: 'https://volcancito.app',
   title: 'Volcancito · App para aprender a leer y contar, jugando',
+  homeSocialTitle: 'Volcancito · Aprender a leer con palabras de Nicaragua',
   description:
-    'App gratis para niñas y niños de 3 a 8 años: vocales, letras, sílabas, números y Nicaragua en juegos cortos con voz. Sin anuncios y funciona sin internet.',
+    'App gratis para niñas y niños de 3 a 8 años. Juegos de letras y números con dibujos, voz y palabras de Nicaragua. Sin anuncios ni compras dentro de la app.',
   keywords: [
     'app para aprender a leer',
     'aprender a leer y contar',
@@ -41,27 +42,25 @@ export const stores: Record<StoreId, { name: string; url: string | null; live: b
   },
 };
 
-export const liveStoreUrls = Object.values(stores)
-  .filter((store) => store.live && store.url)
-  .map((store) => store.url as string);
+export const availableStores = (Object.keys(stores) as StoreId[]).flatMap((id) => {
+  const { live, name, url } = stores[id];
+  return live && url ? [{ id, name, url }] : [];
+});
+
+export const prelaunchNotice = 'Próximamente para iPhone, iPad y Android.';
 
 export const nav = [
-  { href: '/#como', label: 'Cómo se juega' },
-  { href: '/#papas', label: 'Para padres' },
-  { href: '/#palabras', label: 'Nicaragua' },
-  { href: '/#preguntas', label: 'Preguntas' },
+  { href: '/#palabras', label: 'Palabras de Nicaragua' },
+  { href: '/#papas', label: 'Para familias' },
+  { href: '/ayuda/', label: 'Ayuda' },
 ] as const;
 
 export const footerColumns = [
   {
-    title: 'La app',
-    links: nav.filter((item) => item.href !== '/#preguntas'),
-  },
-  {
     title: 'Ayuda',
     links: [
-      { href: '/ayuda/', label: 'Preguntas y contacto' },
-      { href: '/llms.txt', label: 'llms.txt' },
+      { href: '/ayuda/', label: 'Ayuda y contacto' },
+      { href: '/borrar-cuenta/', label: 'Borrar cuenta' },
     ],
   },
   {
@@ -74,8 +73,8 @@ export const footerColumns = [
 ] as const;
 
 export const pages = [
-  { path: '/', label: 'Inicio: qué es Volcancito, cómo se juega y preguntas de padres' },
-  { path: '/ayuda/', label: 'Preguntas frecuentes y contacto' },
+  { path: '/', label: 'Los juegos de Volcancito y las preguntas de las familias' },
+  { path: '/ayuda/', label: 'Perfiles, tiempo de juego, cuenta y contacto' },
   { path: '/privacidad/', label: 'Política de privacidad' },
   { path: '/terminos/', label: 'Términos de uso' },
   { path: '/borrar-cuenta/', label: 'Cómo borrar la cuenta y los datos' },
