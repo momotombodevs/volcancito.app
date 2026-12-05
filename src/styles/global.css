@@ -169,6 +169,15 @@
     letter-spacing: -0.04em;
   }
 
+  .primer-ruled {
+    padding: 0.1em 0.06em;
+    background:
+      linear-gradient(var(--primer-rule), var(--primer-rule)) 0 17% / 100% 2px no-repeat,
+      repeating-linear-gradient(90deg, var(--primer-rule) 0 9px, transparent 9px 18px) 0 48% / 100%
+        2px no-repeat,
+      linear-gradient(var(--primer-baseline), var(--primer-baseline)) 0 80% / 100% 2px no-repeat;
+  }
+
   .primer-lead,
   .primer-copy {
     @apply leading-[1.55] text-(--primer-muted);

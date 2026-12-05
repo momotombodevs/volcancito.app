@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { ComponentProps } from 'astro/types';
 import { faq, modules, parentPoints } from '../lib/content';
 import { screens } from '../lib/screens';
-import { liveStoreUrls, site } from '../lib/site';
+import { availableStores, site } from '../lib/site';
 
 type Lesson = {
   id: string;
@@ -20,26 +20,26 @@ type Lesson = {
 const lessons: Lesson[] = [
   {
     id: 'escuchar',
-    title: 'Escucha, mira y responde',
-    body: 'Cada letra trae dibujo y voz: «A de abeja». Cada acierto suma una estrella.',
+    title: 'Encontrar la vocal',
+    body: 'Al ver las uvas, elige la «u» para completar «uva».',
     phone: { screen: screens.play.src, alt: screens.play.alt },
   },
   {
     id: 'trazar',
-    title: 'Escribe con el dedo',
-    body: 'Siguen la línea punteada para escribir vocales y números del 1 al 9.',
+    title: 'Trazar un número',
+    body: 'Sigue con el dedo la línea de puntos para dibujar el 1.',
     phone: {
       clip: 'trazar',
-      alt: 'Pantalla Trazar: el número 1 con línea punteada para seguir con el dedo.',
+      alt: 'El número 1 y la línea de puntos que guía el trazo.',
     },
   },
   {
     id: 'oraciones',
-    title: 'Arma la oración',
-    body: 'Ordenan palabras para leer frases como «El volcán echa humo».',
+    title: 'Armar una oración',
+    body: 'Ordena las palabras para formar «El pato nada».',
     phone: {
       clip: 'oraciones',
-      alt: 'Juego de oraciones: un volcán y las palabras «El volcán echa humo» en orden.',
+      alt: 'Un pato y tres palabras para ordenar y formar «El pato nada».',
     },
   },
 ];
@@ -76,7 +76,7 @@ const appSchema = {
   author: { '@id': `${site.studio.url}/#organization` },
   publisher: { '@id': `${site.studio.url}/#organization` },
   image: new URL('/og.png', site.url).toString(),
-  ...(liveStoreUrls.length > 0 && { downloadUrl: liveStoreUrls }),
+  ...(availableStores.length > 0 && { downloadUrl: availableStores.map((store) => store.url) }),
 };
 
 const faqSchema = {
@@ -103,10 +103,12 @@ const faqSchema = {
         Su primera app para leer, con palabras de Nicaragua
       </h1>
       <p class="primer-lead mt-5 sm:mt-6">
-        App gratis para que niñas y niños de 3 a 8 años aprendan a leer y a contar. Funciona sin
-        internet y no tiene anuncios.
+        Juegos de letras y números con dibujos y voz para niñas y niños de 3 a 8 años. Gratis, sin
+        anuncios ni compras dentro de la app.
       </p>
-      <StoreBadges class="mt-6 sm:mt-8" />
+      <div class="mt-5 sm:mt-6">
+        <StoreBadges />
+      </div>
     </div>
     <div
       class="mx-auto grid w-full max-w-[35rem] grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-center gap-2.5 xl:max-w-[39rem]"
@@ -132,6 +134,7 @@ const faqSchema = {
         </figcaption>
       </figure>
       <ClipPhone
+        id="ronda-de-vocales"
         clip="hero"
         alt="Una ronda de vocales en Volcancito, desde las preguntas hasta el premio de cinco estrellas."
         eager
@@ -145,26 +148,7 @@ const faqSchema = {
     aria-labelledby="como-titulo"
     class="primer-wrap primer-section pt-[clamp(2.5rem,5vw,4.5rem)]"
   >
-    <div class="grid items-center gap-6 md:grid-cols-2 lg:gap-12">
-      <div>
-        <h2 id="como-titulo" class="primer-title max-w-[16ch]">Nueve juegos en una app</h2>
-        <p class="primer-lead mt-4">Rondas de cinco preguntas con voz. Se juega sin saber leer.</p>
-      </div>
-      <ul class="grid grid-cols-3 gap-2" aria-label="Juegos de Volcancito">
-        {
-          modules.map((item) => (
-            <li
-              class:list={[
-                'rounded-lg bg-linear-to-r from-paper/68 to-paper/68 px-1 py-2.5 text-center text-[0.8125rem] leading-tight font-bold wrap-anywhere sm:px-2 sm:text-sm lg:text-base',
-                item.color,
-              ]}
-            >
-              {item.name}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    <h2 id="como-titulo" class="primer-title">Así se juega</h2>
     <div
       class="mt-[clamp(1.75rem,4vw,3.25rem)] grid divide-y divide-dashed divide-(--primer-rule) rounded-3xl border border-(--primer-rule) bg-(--primer-page) md:grid-cols-3 md:divide-x md:divide-y-0"
     >
@@ -189,6 +173,23 @@ const faqSchema = {
         ))
       }
     </div>
+    <div class="mt-8 space-y-3">
+      <h3 id="catalogo-titulo" class="text-xl font-bold">Los nueve juegos</h3>
+      <ul
+        aria-labelledby="catalogo-titulo"
+        role="list"
+        class="flex flex-wrap gap-x-5 gap-y-2 text-sm sm:text-base"
+      >
+        {
+          modules.map((item) => (
+            <li class="inline-flex items-center gap-2">
+              <span aria-hidden="true" class:list={['size-2.5 rounded-full', item.color]} />
+              {item.name}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
   <section id="palabras" aria-labelledby="nicaragua-titulo" class="primer-wrap primer-section pt-0">
@@ -200,10 +201,11 @@ const faqSchema = {
           id="nicaragua-titulo"
           class="text-[clamp(1.5rem,2.25vw,1.875rem)] leading-tight font-bold"
         >
-          De la a a Nicaragua
+          Palabras de Nicaragua
         </h2>
         <p class="mt-3 max-w-copy text-sm lg:text-base">
-          Letras, sílabas y números junto a animales, comidas y lugares del país.
+          En la app, tu hijo puede abrir la ficha del guardabarranco y escuchar dos datos sobre el
+          ave.
         </p>
       </div>
       {
@@ -211,7 +213,7 @@ const faqSchema = {
           'glyph' in tile ? (
             <div
               class:list={[
-                'grid aspect-[4/3] place-items-center self-stretch rounded-app-sm xl:aspect-[6/5]',
+                'grid aspect-[4/3] w-full place-items-center self-stretch rounded-app-sm xl:aspect-[6/5]',
                 tile.color,
               ]}
             >
@@ -226,7 +228,7 @@ const faqSchema = {
           ) : (
             <figure
               class:list={[
-                'grid aspect-[4/3] grid-rows-[auto_minmax(0,1fr)] place-items-center gap-1 self-stretch rounded-app-sm p-2 xl:aspect-[6/5]',
+                'grid aspect-[4/3] w-full grid-rows-[auto_minmax(0,1fr)] place-items-center gap-1 self-stretch rounded-app-sm p-2 xl:aspect-[6/5]',
                 tile.color,
               ]}
             >
@@ -250,8 +252,8 @@ const faqSchema = {
       class="primer-wrap grid items-start gap-[clamp(2rem,6vw,5rem)] md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
     >
       <div>
-        <h2 id="papas-titulo" class="primer-title max-w-headline">Tranquilidad para padres</h2>
-        <p class="primer-lead mt-4">Para dejarle el teléfono sin estar mirando la pantalla.</p>
+        <h2 id="papas-titulo" class="primer-title max-w-headline">Tiempo de juego y perfiles</h2>
+        <p class="primer-lead mt-4">Elige un límite diario y consulta el progreso de cada niño.</p>
         <ul class="mt-8 border-t-2 border-ink">
           {
             parentPoints.map((point) => (
@@ -269,13 +271,16 @@ const faqSchema = {
             ))
           }
         </ul>
+        <a class="mt-5 inline-flex min-h-11 items-center text-link" href="/privacidad/">
+          Cómo cuidamos los datos de tu familia
+        </a>
       </div>
       <div
         class="relative isolate w-[min(88%,21rem)] place-self-center before:absolute before:inset-x-0 before:top-[9%] before:bottom-[5%] before:-z-10 before:rounded-[1.25rem] before:bg-[#dcefd9]"
       >
         <ClipPhone
-          clip="papas"
-          alt="Zona de padres de Volcancito: límite de tiempo diario y perfiles de los niños."
+          screen={screens.parents.src}
+          alt={screens.parents.alt}
           class="primer-phone mx-auto w-[73%] [rotate:-2deg]"
         />
       </div>
@@ -288,7 +293,7 @@ const faqSchema = {
     class="primer-wrap primer-section pb-0"
   >
     <div class="mx-auto max-w-3xl">
-      <h2 id="preguntas-titulo" class="primer-title text-center">Preguntas de padres</h2>
+      <h2 id="preguntas-titulo" class="primer-title text-center">Antes de jugar</h2>
       <div class="mt-6 border-t border-(--primer-baseline) sm:mt-8">
         {
           faq.map((item, i) => (
@@ -308,11 +313,10 @@ const faqSchema = {
           ))
         }
       </div>
-      <p class="primer-copy mx-auto mt-6 text-center">
-        ¿Otra duda? Escríbenos a <a
-          href={`mailto:${site.supportEmail}`}
-          class="[overflow-wrap:anywhere] text-link">{site.supportEmail}</a
-        >.
+      <p class="mt-4 text-center">
+        <a href="/ayuda/" class="inline-flex min-h-11 items-center text-link"
+          >Ver ayuda y contacto</a
+        >
       </p>
     </div>
   </section>
@@ -325,11 +329,20 @@ const faqSchema = {
     <Mascot size={150} class="mx-auto h-auto w-28 sm:w-40" />
     <h2
       id="descargar-titulo"
-      class="inline-block px-[0.06em] py-[0.1em] text-[clamp(2.875rem,9vw,7.75rem)] leading-none font-bold tracking-[-0.045em]"
+      class="primer-ruled inline-block text-[clamp(2.875rem,9vw,7.75rem)] leading-none font-bold tracking-[-0.045em]"
     >
       ¿Jugamos?
     </h2>
-    <StoreBadges class="mt-7 justify-center" />
+    <div class="mt-6 flex flex-col items-center gap-3 sm:mt-7">
+      <StoreBadges />
+      {
+        availableStores.length === 0 && (
+          <a href="#ronda-de-vocales" class="inline-flex min-h-11 items-center text-link">
+            Ver una ronda de Vocales
+          </a>
+        )
+      }
+    </div>
   </section>
 </BaseLayout>
 
@@ -337,13 +350,3 @@ const faqSchema = {
   import { initLanding } from '../scripts/landing';
   initLanding();
 </script>
-
-<style>
-  #descargar-titulo {
-    background:
-      linear-gradient(var(--primer-rule), var(--primer-rule)) 0 17% / 100% 2px no-repeat,
-      repeating-linear-gradient(90deg, var(--primer-rule) 0 9px, transparent 9px 18px) 0 48% / 100%
-        2px no-repeat,
-      linear-gradient(var(--primer-baseline), var(--primer-baseline)) 0 80% / 100% 2px no-repeat;
-  }
-</style>

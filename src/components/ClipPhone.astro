@@ -3,14 +3,14 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { type ClipId, clipFile } from '../lib/clips';
 
-type Props = { alt: string; eager?: boolean; class?: string } & (
+type Props = { id?: string; alt: string; eager?: boolean; class?: string } & (
   { clip: ClipId; screen?: never } | { screen: ImageMetadata; clip?: never }
 );
 
-const { clip, screen, alt, eager = false, class: className } = Astro.props;
+const { id, clip, screen, alt, eager = false, class: className } = Astro.props;
 ---
 
-<div class:list={['relative rounded-phone bg-ink p-2.5', className]}>
+<div {id} class:list={['relative rounded-phone bg-ink p-2.5', className]}>
   {
     clip ? (
       <>

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { expect, test, type Page } from '@playwright/test';
+import { availableStores, prelaunchNotice } from '../../src/lib/site';
 
 async function scrollThrough(page: Page) {
   const height = await page.evaluate(() => document.body.scrollHeight);
@@ -13,21 +14,43 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
-test('the first screen says what Volcancito is and when it comes out', async ({ page }) => {
+test('the first screen explains the app and leads to real game examples', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Su primera app para leer, con palabras de Nicaragua',
   );
+  const hero = page.locator('section[aria-labelledby="titulo"]');
+  await expect(hero.getByText(/niñas y niños de 3 a 8 años/)).toBeVisible();
+  const closing = page.getByRole('region', { name: '¿Jugamos?' });
+  for (const section of [hero, closing]) {
+    await expect(section.getByRole('link', { name: /^Disponible en/ })).toHaveCount(
+      availableStores.length,
+    );
+    await expect(section.getByText(prelaunchNotice, { exact: true })).toHaveCount(
+      availableStores.length === 0 ? 1 : 0,
+    );
+    for (const store of availableStores) {
+      await expect(
+        section.getByRole('link', { name: `Disponible en ${store.name}` }),
+      ).toHaveAttribute('href', store.url);
+    }
+  }
+  if (availableStores.length === 0) {
+    await closing.getByRole('link', { name: 'Ver una ronda de Vocales' }).click();
+    await expect(hero.locator('video')).toBeInViewport();
+  }
+  await page.getByRole('link', { name: 'Ver los juegos' }).click();
+  await expect(page).toHaveURL(/#como$/);
+  const games = page.getByRole('region', { name: 'Así se juega' });
+  await expect(games.getByRole('heading', { level: 2 })).toBeInViewport();
+  await expect(games.getByRole('heading', { level: 3 })).toHaveText([
+    'Encontrar la vocal',
+    'Trazar un número',
+    'Armar una oración',
+    'Los nueve juegos',
+  ]);
   await expect(
-    page
-      .locator('section[aria-labelledby="titulo"]')
-      .getByText('niñas y niños de 3 a 8 años aprendan a leer'),
-  ).toBeVisible();
-  const badges = page.getByRole('list', { name: 'Muy pronto en App Store y Google Play' }).first();
-  await expect(badges).toBeVisible();
-  await expect(badges.getByRole('listitem')).toHaveCount(2);
-  await page.getByRole('link', { name: 'Muy pronto' }).click();
-  await expect(page).toHaveURL(/#descargar$/);
-  await expect(page.getByRole('heading', { name: '¿Jugamos?' })).toBeInViewport();
+    games.getByRole('list', { name: 'Los nueve juegos' }).getByRole('listitem'),
+  ).toHaveCount(9);
 });
 
 test('every phone shows a clip or a screenshot', async ({ page }) => {
@@ -42,7 +65,7 @@ test('every phone shows a clip or a screenshot', async ({ page }) => {
 
 test('the hero and parent previews fit within the viewport', async ({ page }) => {
   const viewportWidth = await page.evaluate(() => document.documentElement.clientWidth);
-  for (const selector of ['section[aria-labelledby="titulo"] video', '#papas video']) {
+  for (const selector of ['section[aria-labelledby="titulo"] video', '#papas img']) {
     const preview = page.locator(selector);
     await expect(preview).toBeVisible();
     const rect = await preview.boundingBox();
@@ -53,11 +76,9 @@ test('the hero and parent previews fit within the viewport', async ({ page }) =>
   }
 });
 
-test('tablet storefront badges and primer tiles align', async ({ page }, testInfo) => {
+test('the primer tiles align on tablets', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'tablet', 'checks the tablet layout');
 
-  const hero = page.locator('section[aria-labelledby="titulo"]');
-  const badges = hero.getByRole('listitem');
   const tiles = page.locator('#nicaragua > *');
 
   for (const width of [768, 834]) {
@@ -65,12 +86,6 @@ test('tablet storefront badges and primer tiles align', async ({ page }, testInf
     await page.evaluate(async () => {
       await document.fonts.ready;
     });
-
-    const badgeRows = await badges.evaluateAll((items) =>
-      items.map((item) => item.getBoundingClientRect().top),
-    );
-    expect(badgeRows).toHaveLength(2);
-    expect(badgeRows[0]).toEqual(badgeRows[1]);
 
     const tileEdges = await tiles.evaluateAll((items) =>
       items.map((item) => item.getBoundingClientRect().bottom),
@@ -91,10 +106,15 @@ test('the hero bird animates for visitors who allow motion', async ({ page }) =>
 
 test('the FAQ opens and is described for search engines', async ({ page }) => {
   const items = page.locator('#preguntas details');
-  await expect(items).toHaveCount(9);
-  const second = items.nth(1);
-  await second.locator('summary').click();
-  await expect(second).toHaveAttribute('open', '');
+  await expect(items).toHaveCount(6);
+  const price = items.filter({ hasText: '¿Cuánto cuesta Volcancito?' });
+  await price.locator('summary').click();
+  await expect(price.getByText(/sin anuncios ni compras dentro de la app/)).toBeVisible();
+  const devices = items.filter({ hasText: '¿En qué teléfonos y tabletas funciona?' });
+  await devices.locator('summary').click();
+  await expect(
+    devices.getByText('Volcancito está diseñada para iPhone, iPad y teléfonos Android.'),
+  ).toBeVisible();
   const schema = await page
     .locator('script[type="application/ld+json"]')
     .evaluate((node) => JSON.parse(node.textContent ?? '[]'));
@@ -102,22 +122,36 @@ test('the FAQ opens and is described for search engines', async ({ page }) => {
   expect(types).toEqual(
     expect.arrayContaining(['Organization', 'WebSite', 'MobileApplication', 'FAQPage']),
   );
+  await page.getByRole('link', { name: 'Ver ayuda y contacto' }).click();
+  await expect(page).toHaveURL(/\/ayuda\/$/);
+  const help = page.getByRole('main');
+  await expect(page.locator('body')).toHaveClass(/\bprimer\b/);
+  await expect(help.getByText(/entra a la Zona de padres/)).toBeVisible();
+  await expect(help.getByRole('heading', { name: '¿Cómo agrego a otro niño?' })).toBeVisible();
+  await expect(
+    help.getByRole('heading', { name: '¿Cómo cambio el tiempo de juego?' }),
+  ).toBeVisible();
+  await help.getByRole('link', { name: 'Pasos para borrar la cuenta y sus datos' }).click();
+  await expect(page.getByRole('heading', { name: 'Borrar cuenta', exact: true })).toBeVisible();
 });
 
-test('the navigation reaches each section', async ({ page, viewport }) => {
-  test.skip((viewport?.width ?? 0) < 1024, 'section links show from desktop width');
-  for (const [label, id] of [
-    ['Cómo se juega', 'como'],
-    ['Para padres', 'papas'],
-    ['Nicaragua', 'palabras'],
-    ['Preguntas', 'preguntas'],
+test('the menu reaches the dictionary, family controls and help', async ({ page, viewport }) => {
+  const mobileMenu = (viewport?.width ?? 0) < 1024;
+  const menu = page.getByRole('navigation', {
+    name: mobileMenu ? 'Principal móvil' : 'Principal',
+    exact: true,
+  });
+  for (const [label, href, heading] of [
+    ['Palabras de Nicaragua', '/#palabras', 'Palabras de Nicaragua'],
+    ['Para familias', '/#papas', 'Tiempo de juego y perfiles'],
+    ['Ayuda', '/ayuda/', 'Ayuda'],
   ]) {
-    await page
-      .getByRole('navigation', { name: 'Principal' })
-      .getByRole('link', { name: label })
-      .click();
-    await expect(page).toHaveURL(new RegExp(`#${id}$`));
-    await expect(page.locator(`#${id} h2`).first()).toBeInViewport();
+    if (mobileMenu) await page.getByText('Menú', { exact: true }).click();
+    await menu.getByRole('link', { name: label }).click();
+    await expect(page).toHaveURL(href);
+    await expect(
+      page.getByRole('main').getByRole('heading', { name: heading, exact: true }),
+    ).toBeInViewport();
   }
 });
 
@@ -133,11 +167,14 @@ test('pictures and parent features appear', async ({ page }) => {
     );
   expect(broken).toEqual([]);
 
-  for (const name of ['Sin anuncios ni compras', 'Funciona sin internet', 'Tú pones el tiempo']) {
+  for (const name of ['Límite diario', 'Un perfil por niño', 'Tiempo de uso']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
+  await expect(
+    page.getByRole('img', { name: /^Zona de padres con el tiempo de juego/ }),
+  ).toBeVisible();
   const primer = page.locator('#palabras');
-  await expect(primer.getByRole('heading', { name: 'De la a a Nicaragua' })).toBeVisible();
+  await expect(primer.getByRole('heading', { name: 'Palabras de Nicaragua' })).toBeVisible();
   await expect(primer.locator('figure')).toHaveCount(7);
   for (const label of ['Letra ñ', 'Número tres', 'Sílaba ma']) {
     await expect(primer.getByText(label, { exact: true })).toBeAttached();
@@ -149,7 +186,10 @@ test('the footer links work', async ({ page, request }) => {
   const studioCredit = { name: 'Hecho en Nicaragua por Momotombo Devs' };
   await expect(footer.getByRole('link', studioCredit)).toBeVisible();
   await expect(page.getByRole('link', studioCredit)).toHaveCount(1);
-  await expect(footer.getByRole('link', { name: 'Borrar cuenta' })).toHaveCount(0);
+  await expect(footer.getByRole('link', { name: 'Borrar cuenta' })).toHaveAttribute(
+    'href',
+    '/borrar-cuenta/',
+  );
   await expect(footer.getByText('CC BY-SA', { exact: false })).toHaveCount(0);
   await expect(footer.getByText('ElevenLabs', { exact: false })).toHaveCount(0);
   const hrefs = await footer
@@ -161,16 +201,16 @@ test('the footer links work', async ({ page, request }) => {
   }
 });
 
-test('clips below the fold wait to load their poster', async ({ page }) => {
-  const lazy = await page
-    .locator('video[data-clip]')
-    .evaluateAll((videos) =>
-      (videos as HTMLVideoElement[])
-        .filter((video) => video.getBoundingClientRect().top > 2 * innerHeight)
-        .map((video) => video.getAttribute('poster')),
-    );
-  expect(lazy.length).toBeGreaterThan(0);
-  for (const poster of lazy) expect(poster).toBeNull();
+test.describe('on a landscape phone', () => {
+  test.use({ viewport: { width: 667, height: 375 } });
+
+  test('a distant game clip loads its poster as the visitor approaches', async ({ page }) => {
+    const clip = page.locator('#oraciones video');
+    await expect(clip).not.toBeInViewport();
+    await expect(clip).not.toHaveAttribute('poster');
+    await clip.scrollIntoViewIfNeeded();
+    await expect(clip).toHaveAttribute('poster', '/clips/oraciones.webp');
+  });
 });
 
 test('the hero gameplay loop can be paused and played again', async ({ page }) => {

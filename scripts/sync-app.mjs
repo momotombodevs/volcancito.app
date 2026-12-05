@@ -1,7 +1,7 @@
 import { info } from 'node:console';
 import process from 'node:process';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -141,10 +141,6 @@ export function sync(appDir, outDir = ROOT) {
     join(generated, 'art.json'),
     normalizeArt(JSON.parse(read('src/content/data/art.json'))),
   );
-  for (const file of ['legal.json']) {
-    copyFileSync(join(appDir, 'src/content/data', file), join(generated, file));
-  }
-
   const fonts = join(outDir, 'src/assets/fonts');
   mkdirSync(fonts, { recursive: true });
   for (const [family, weight, file] of FONT_FILES) {

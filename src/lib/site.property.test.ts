@@ -53,24 +53,16 @@ describe('bug a3d6d02: internal links use trailing-slash URLs', () => {
     }
   });
 
-  it('the sitemap lists every page once, absolute, with a trailing slash, for any build date', () => {
-    fc.assert(
-      fc.property(
-        fc.date({ min: new Date('2000-01-01'), max: new Date('2999-12-31'), noInvalidDate: true }),
-        (date) => {
-          const lastmod = date.toISOString().slice(0, 10);
-          const xml = sitemap(lastmod);
-          const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-          expect(locs).toEqual(pages.map((page) => absoluteUrl(page.path)));
-          for (const loc of locs) {
-            expect(loc?.startsWith(`${site.url}/`)).toBe(true);
-            expect(loc?.endsWith('/')).toBe(true);
-          }
-          expect(xml.match(/<lastmod>/g)).toHaveLength(pages.length);
-          expect(xml).toContain(`<lastmod>${lastmod}</lastmod>`);
-        },
-      ),
-    );
+  it('lists each canonical page in the sitemap without assigning a build date', () => {
+    const xml = sitemap();
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    expect(locs).toEqual(pages.map((page) => absoluteUrl(page.path)));
+    expect(new Set(locs).size).toBe(locs.length);
+    for (const loc of locs) {
+      expect(loc.startsWith(`${site.url}/`)).toBe(true);
+      expect(loc.endsWith('/')).toBe(true);
+    }
+    expect(xml).not.toContain('<lastmod>');
   });
 
   it('absoluteUrl keeps the trailing slash of any canonical path', () => {
@@ -130,6 +122,14 @@ describe('invariant: every clip ships in every format', () => {
       }
     }
   });
+});
+
+it('describes the adult sign-in in the FAQ, privacy policy and terms', () => {
+  const account = faq.find(({ q }) => q === '¿Mi hijo necesita su propio correo?');
+  for (const text of [account?.a, legal.terms.html, legal.privacy.html]) {
+    expect(text).toContain('Apple o Google');
+  }
+  expect(legal.privacy.html).not.toContain('contraseña (guardada cifrada)');
 });
 
 describe('bug: llms.txt showed «TÃº» because it was served without a charset', () => {

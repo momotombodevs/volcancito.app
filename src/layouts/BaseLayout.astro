@@ -14,6 +14,7 @@ interface Props {
 
 const { title, description = site.description, schema = [], primer = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const socialTitle = Astro.url.pathname === '/' ? site.homeSocialTitle : fullTitle;
 const canonical = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL('/og.png', site.url);
 const ogAlt = 'Volcancito, app para aprender a leer y contar jugando.';
@@ -75,7 +76,7 @@ const graph = [organization, website, breadcrumbs, ...schema].filter(Boolean);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_419" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.toString()} />
     <meta property="og:image" content={ogImage.toString()} />
@@ -84,7 +85,7 @@ const graph = [organization, website, breadcrumbs, ...schema].filter(Boolean);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:title" content={socialTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage.toString()} />
     <meta name="twitter:image:alt" content={ogAlt} />
