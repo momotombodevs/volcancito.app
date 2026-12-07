@@ -33,7 +33,7 @@ export const site = {
 
 export type StoreId = 'appStore' | 'googlePlay';
 
-export const stores: Record<
+const stores: Record<
   StoreId,
   { name: string; devices: string[]; url: string | null; live: boolean }
 > = {

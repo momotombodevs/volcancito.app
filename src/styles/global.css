@@ -102,9 +102,6 @@
   .btn-primary {
     @apply bg-yellow;
   }
-  .btn-secondary {
-    @apply bg-white;
-  }
   .card {
     @apply rounded-app-lg p-6 ink-border;
   }
