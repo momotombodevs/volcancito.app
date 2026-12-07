@@ -10,8 +10,30 @@ Labels: **[O]** observed (source listed at the end), **[I]** inferred or estimat
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
 | Google rankings and "People also ask" for Nicaragua | google.com serves a JavaScript wall to automated fetches; web search tools are US-biased and not geo-located | Search Console once the new pages exist; manual incognito searches from Nicaragua |
 | Search volumes                                      | No Keyword Planner or similar access                                                                         | Google Ads Keyword Planner (free account), location Nicaragua                     |
-| Lighthouse mobile scores                            | PageSpeed Insights API returned HTTP 429 without a key; Lighthouse is not installed                          | A PageSpeed API key in a local secret, or approval to run `pnpm dlx lighthouse`   |
 | AI assistant visibility                             | No access to ChatGPT, Gemini or Perplexity from this environment                                             | Run the 15 questions below by hand and record the answers                         |
+
+## Lighthouse mobile (2026-12-06)
+
+Lighthouse 13.7.0, mobile emulation (Moto G Power, simulated slow 4G, 4x CPU slowdown), median of 3 runs. "Before" is production. "After" is the `feature/seo-intent-pages` build served locally by `wrangler dev` (same worker and headers), so its timings carry no real network latency: compare the scores, not the absolute LCP.
+
+| Page                      | Before: perf / a11y / best practices / SEO | After: perf / a11y / best practices / SEO | After LCP | After weight |
+| ------------------------- | ------------------------------------------ | ----------------------------------------- | --------- | ------------ |
+| `/`                       | 99 / 96 / 92 / 100                         | 100 / 100 / 100 / 100                     | 1.0 s     | 939 KB       |
+| `/ayuda/`                 | 99 / 96 / 92 / 100                         | 100 / 100 / 100 / 100                     | 1.0 s     | 101 KB       |
+| `/privacidad/`            | 99 / 98 / 92 / 100                         | 100 / 100 / 100 / 100                     | 1.0 s     | 102 KB       |
+| `/juegos/`                | new                                        | 100 / 100 / 100 / 100                     | 1.8 s     | 161 KB       |
+| `/juegos/vocales/`        | new                                        | 100 / 100 / 100 / 100                     | 1.8 s     | 139 KB       |
+| `/imprimibles/vocales/`   | new                                        | 100 / 100 / 100 / 100                     | 0.9 s     | 129 KB       |
+| `/palabras-de-nicaragua/` | new                                        | 100 / 100 / 100 / 100                     | 1.9 s     | 722 KB       |
+| `/guias/metodo-silabico/` | new                                        | 100 / 100 / 100 / 100                     | 1.0 s     | 108 KB       |
+| `/para-maestros/`         | new                                        | 100 / 100 / 100 / 100                     | 1.0 s     | 108 KB       |
+
+CLS was 0 on every page. One run of `/` (before) scored 81 and one of `/juegos/` (after) scored 78, both first cold runs with the same LCP as the others.
+
+What moved the scores:
+
+- **Accessibility.** Production links use `#0B79D0`, 4.17 to 4.37 on the cream backgrounds (AA needs 4.5). The app sync brought `#0A6FBF` (4.82 to 5.2). The legal pages jumped from `h1` to `h3`; their headings are now `h2`.
+- **Best practices.** Production loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js`), injected by the Cloudflare dashboard, and the site's CSP blocks it: a console error, and the analytics records nothing. The local build has no injection, so its 100 holds only once that setting is resolved: turn the injection off, or allow the beacon in the CSP and mention it in `/privacidad/`.
 
 ## Current state
 
@@ -93,7 +115,7 @@ Memoria and Oraciones have little standalone demand [I]; they go on the `/juegos
    - `/palabras-de-nicaragua/`.
    - Every page ends with the Play badge.
 2. **Phase 3, second wave**: `/para-maestros/`, `/por-edad/`, `/prensa/`.
-3. **Phases 4 and 5** ride along with each new page: JSON-LD, titles and descriptions, per-page OG images, and the performance check (once Lighthouse can run).
+3. **Phases 4 and 5** ride along with each new page: JSON-LD, titles and descriptions, per-page OG images, and the performance check (see Lighthouse mobile above).
 4. **Phase 6**: new Play copy in `volcancito/docs/` for you to paste; a review-prompt proposal for the app; iOS drafts.
 5. **Phases 7 and 8**: content calendar, video scripts, the awareness plan.
 
@@ -115,7 +137,7 @@ Memoria and Oraciones have little standalone demand [I]; they go on the `/juegos
    13. ¿A qué edad debe aprender a leer un niño y qué app ayuda?
    14. Juegos educativos para niños de 5 años en Android
    15. App infantil segura sin compras ni anuncios
-2. **Lighthouse.** Add a PageSpeed Insights API key as a local secret, or approve `pnpm dlx lighthouse`.
+2. **Cloudflare Web Analytics.** It is switched on for the zone but blocked by the CSP. Turn it off in the dashboard, or keep it and ask for the CSP and privacy-policy change.
 3. **Volumes.** Optional: a Keyword Planner export for Nicaragua for the intents in the keyword map.
 
 ## Sources
