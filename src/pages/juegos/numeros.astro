@@ -1,0 +1,23 @@
+---
+import GamePage from '../../components/GamePage.astro';
+import { numberWords } from '../../lib/learn';
+import { screens } from '../../lib/screens';
+---
+
+<GamePage path="/juegos/numeros/" phone={{ screen: screens.restas.src, alt: screens.restas.alt }}>
+  <section aria-labelledby="numeros-palabras" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="numeros-palabras" class="text-2xl leading-tight font-bold">
+      Los números del 1 al 20, con su nombre
+    </h2>
+    <ol role="list" class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-5">
+      {
+        numberWords.slice(1).map((word, index) => (
+          <li class="flex items-baseline gap-3 rounded-app-sm border border-(--primer-rule) bg-white px-4 py-2">
+            <span class="font-school text-2xl font-bold">{index + 1}</span>
+            <span class="text-(--primer-muted)">{word}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+</GamePage>

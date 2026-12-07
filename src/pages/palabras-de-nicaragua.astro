@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Art from '../components/Art.astro';
+import ClipPhone from '../components/ClipPhone.astro';
+import InstallCta from '../components/InstallCta.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { nicaraguaCards, nicaraguaCategories, sentenceCount } from '../lib/learn';
+import { definedTermSet } from '../lib/schema';
+
+const path = '/palabras-de-nicaragua/';
+const terms = nicaraguaCards.map((card) => ({
+  name: card.tag && card.category === 'lugar' ? card.tag : card.name,
+  description: card.facts.join(' '),
+}));
+---
+
+<BaseLayout primer schema={[definedTermSet(path, terms)]}>
+  <PageIntro
+    title="Palabras de Nicaragua para niños"
+    lead={`En Volcancito, tu hijo aprende a leer con palabras de su país. La sección Mi Nicaragua tiene ${nicaraguaCards.length} fichas: el guardabarranco, el sacuanjoche, el madroño, el gallo pinto, Ometepe, el Güegüense y más. Al tocar una ficha, la voz lee dos datos cortos sobre ella.`}
+  >
+    <ClipPhone
+      clip="nicaragua"
+      alt="Mi Nicaragua en Volcancito: el niño abre la ficha del guardabarranco y escucha sus datos."
+      eager
+      class="primer-phone w-[min(100%,15rem)]"
+    />
+  </PageIntro>
+
+  {
+    nicaraguaCategories.map((category) => (
+      <section aria-labelledby={`cat-${category.id}`} class="primer-wrap pb-12 lg:pb-16">
+        <h2 id={`cat-${category.id}`} class="text-2xl leading-tight font-bold">
+          {category.label}
+        </h2>
+        <dl class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {nicaraguaCards
+            .filter((card) => card.category === category.id)
+            .map((card) => (
+              <div
+                id={card.id}
+                class="flex flex-col gap-2 rounded-app-sm border border-(--primer-rule) bg-white p-5"
+              >
+                <Art id={card.art} size={88} class="h-auto w-22" />
+                <dt class="font-school text-2xl leading-tight font-bold">
+                  {card.name}
+                  {card.tag && (
+                    <span class="mt-1 block font-sans text-sm font-bold text-(--primer-muted)">
+                      {card.tag}
+                    </span>
+                  )}
+                </dt>
+                {card.facts.map((fact) => (
+                  <dd class="primer-copy text-sm">{fact}</dd>
+                ))}
+              </div>
+            ))}
+        </dl>
+      </section>
+    ))
+  }
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Cómo aparecen en la app</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        <li class="primer-copy">
+          En Mi Nicaragua, tu hijo abre cada ficha y escucha sus dos datos.
+        </li>
+        <li class="primer-copy">
+          En el juego de preguntas, la voz dice «¿Qué es? Toca la palabra» y tu hijo elige entre
+          tres. Cada acierto pega un sticker en su álbum.
+        </li>
+        <li class="primer-copy">
+          Entre las {sentenceCount} oraciones del juego Oraciones hay frases como «el guardabarranco canta»
+          y «mamá hace gallo pinto rico».
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Para la casa o la clase</h2>
+      <p class="primer-copy mt-3">
+        Las {nicaraguaCards.length} fichas también están en papel, listas para recortar:
+        <a href="/imprimibles/palabras-de-nicaragua/" class="text-link"
+          >fichas de palabras de Nicaragua en PDF</a
+        >. Sirven para jugar memoria, adivinar por el dato o presentar una ficha frente a la clase.
+      </p>
+    </div>
+  </section>
+
+  <InstallCta campaign="palabras-de-nicaragua" />
+</BaseLayout>

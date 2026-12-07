@@ -3,7 +3,7 @@ import { Font } from 'astro:assets';
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { absoluteUrl, site } from '../lib/site';
+import { absoluteUrl, ogSlug, pageAt, site, trailFor } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -12,12 +12,27 @@ interface Props {
   primer?: boolean;
 }
 
-const { title, description = site.description, schema = [], primer = false } = Astro.props;
+const page = pageAt(Astro.url.pathname);
+const {
+  title = page?.title,
+  description = page?.description ?? site.description,
+  schema = [],
+  primer = false,
+} = Astro.props;
+const registeredTrail = trailFor(Astro.url.pathname);
+const trail = registeredTrail.length
+  ? registeredTrail
+  : title
+    ? [{ name: title, path: Astro.url.pathname }]
+    : [];
+const og = page?.og
+  ? { image: `/og/${ogSlug(page.path)}.png`, alt: page.label }
+  : { image: '/og.png', alt: 'Volcancito, app para aprender a leer y contar jugando.' };
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const socialTitle = Astro.url.pathname === '/' ? site.homeSocialTitle : fullTitle;
 const canonical = absoluteUrl(Astro.url.pathname);
-const ogImage = absoluteUrl('/og.png');
-const ogAlt = 'Volcancito, app para aprender a leer y contar jugando.';
+const ogImage = absoluteUrl(og.image);
+const ogAlt = og.alt;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -39,14 +54,16 @@ const website = {
   inLanguage: 'es',
   publisher: { '@id': `${site.studio.url}/#organization` },
 };
-const breadcrumbs = title
+const breadcrumbs = trail.length
   ? {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: site.name, item: site.url },
-        { '@type': 'ListItem', position: 2, name: title, item: canonical },
-      ],
+      itemListElement: [{ name: site.name, path: '/' }, ...trail].map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: absoluteUrl(crumb.path),
+      })),
     }
   : undefined;
 const graph = [organization, website, breadcrumbs, ...schema].filter(Boolean);
@@ -59,7 +76,6 @@ const graph = [organization, website, breadcrumbs, ...schema].filter(Boolean);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={site.keywords.join(', ')} />
     <meta name="author" content={site.studio.name} />
     <meta name="application-name" content={site.name} />
     <meta name="apple-mobile-web-app-title" content={site.name} />
@@ -101,6 +117,23 @@ const graph = [organization, website, breadcrumbs, ...schema].filter(Boolean);
     >
     <SiteHeader {primer} />
     <main id="contenido">
+      {
+        trail.length > 1 && (
+          <nav aria-label="Ruta" class="primer-wrap pt-6 text-sm">
+            <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-(--primer-muted)">
+              {[{ name: 'Inicio', path: '/' }, ...trail.slice(0, -1)].map((crumb) => (
+                <li class="inline-flex items-center gap-2">
+                  <a href={crumb.path} class="text-link">
+                    {crumb.name}
+                  </a>
+                  <span aria-hidden="true">›</span>
+                </li>
+              ))}
+              <li aria-current="page">{trail.at(-1)?.name}</li>
+            </ol>
+          </nav>
+        )
+      }
       <slot />
     </main>
     <SiteFooter />

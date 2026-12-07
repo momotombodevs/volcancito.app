@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  lead: string;
+}
+
+const { title, lead } = Astro.props;
+const hasAside = Astro.slots.has('default');
+---
+
+<section class="primer-wrap pt-8 pb-12 sm:pt-10 lg:pb-16">
+  <div
+    class:list={[
+      'grid items-center gap-8',
+      hasAside && 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-14',
+    ]}
+  >
+    <div>
+      <h1 class="primer-title primer-ruled inline-block">{title}</h1>
+      <p class="primer-lead mt-5">{lead}</p>
+    </div>
+    {
+      hasAside && (
+        <div class="justify-self-center">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</section>

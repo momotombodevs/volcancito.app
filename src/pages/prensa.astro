@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import { modules } from '../lib/content';
+import { nicaraguaCards } from '../lib/learn';
+import { webPage } from '../lib/schema';
+import { screens } from '../lib/screens';
+import { site } from '../lib/site';
+import { availableStores, comingSoonNotice } from '../lib/stores';
+
+const facts = [
+  {
+    term: 'Qué es',
+    detail:
+      'Una app gratis para que niñas y niños de 3 a 8 años aprendan a leer, escribir y contar.',
+  },
+  { term: 'Hecha por', detail: `${site.studio.name}, un estudio de software de Nicaragua.` },
+  {
+    term: 'Juegos',
+    detail: `${modules.length}: ${modules.map((item) => item.name.toLowerCase()).join(', ')}.`,
+  },
+  {
+    term: 'De Nicaragua',
+    detail: `${nicaraguaCards.length} fichas de animales, plantas, comidas, lugares y tradiciones, con dos datos cada una.`,
+  },
+  { term: 'Precio', detail: 'Gratis. Sin anuncios ni compras dentro de la app.' },
+  {
+    term: 'Dónde',
+    detail: [
+      availableStores.map((store) => `Disponible en ${store.name}.`).join(' '),
+      comingSoonNotice,
+    ]
+      .filter(Boolean)
+      .join(' '),
+  },
+  {
+    term: 'Cuentas',
+    detail: 'Inicia sesión una persona adulta con Apple o Google y crea un perfil para cada niño.',
+  },
+  { term: 'Web', detail: site.url.replace('https://', '') },
+];
+
+const shots = [screens.inicio, screens.camino, screens.silabas, screens.restas, screens.trazar];
+---
+
+<BaseLayout primer schema={[webPage('/prensa/')]}>
+  <PageIntro
+    title="Prensa y kit de medios"
+    lead="Volcancito es una app gratis, hecha en Nicaragua, para que niñas y niños de 3 a 8 años aprendan a leer y contar con palabras de su país. Aquí están los datos, el logo y las capturas para escribir sobre ella, y el contacto del equipo."
+  />
+
+  <section aria-labelledby="datos" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="datos" class="text-2xl leading-tight font-bold">Datos rápidos</h2>
+    <dl class="mt-5 divide-y divide-(--primer-rule) border-y border-(--primer-baseline)">
+      {
+        facts.map((fact) => (
+          <div class="grid gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+            <dt class="font-bold">{fact.term}</dt>
+            <dd class="primer-copy">{fact.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section aria-labelledby="capturas" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="capturas" class="text-2xl leading-tight font-bold">Capturas de la app</h2>
+    <p class="primer-copy mt-2">Toca una captura para descargarla en tamaño completo.</p>
+    <ul role="list" class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        shots.map((shot) => (
+          <li>
+            <a
+              href={shot.src.src}
+              download
+              class="block rounded-app-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                width={360}
+                class="h-auto w-full rounded-app-sm border border-(--primer-rule)"
+              />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Logo y gráfico</h2>
+      <ul class="mt-4 space-y-2">
+        <li>
+          <a
+            href="/prensa/icono-volcancito-512.png"
+            download
+            class="inline-flex min-h-11 items-center text-link">Ícono de la app (PNG, 512 × 512)</a
+          >
+        </li>
+        <li>
+          <a
+            href="/prensa/grafico-volcancito.jpg"
+            download
+            class="inline-flex min-h-11 items-center text-link"
+            >Gráfico de Volcancito (JPG, 1024 × 500)</a
+          >
+        </li>
+        <li>
+          <a href="/og.png" download class="inline-flex min-h-11 items-center text-link"
+            >Imagen para redes (PNG, 1200 × 630)</a
+          >
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Contacto</h2>
+      <p class="primer-copy mt-3">
+        Para entrevistas, datos o permisos, escribe a
+        <a href={`mailto:${site.supportEmail}?subject=Prensa%20Volcancito`} class="text-link"
+          >{site.supportEmail}</a
+        >. Más sobre el estudio en <a href={site.studio.url} class="text-link"
+          >{site.studio.url.replace('https://', '')}</a
+        >.
+      </p>
+      <div class="mt-5"><StoreBadges campaign="prensa" eager={false} /></div>
+    </div>
+  </section>
+</BaseLayout>

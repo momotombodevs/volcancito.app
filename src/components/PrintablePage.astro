@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallCta from './InstallCta.astro';
+import LinkCards from './LinkCards.astro';
+import PageIntro from './PageIntro.astro';
+import SheetPreview from './SheetPreview.astro';
+import { printableAt, printables } from '../lib/learn';
+import { printableSheets, type PrintableSlug } from '../lib/printables';
+import { learningResource } from '../lib/schema';
+import { pageAt } from '../lib/site';
+
+interface Props {
+  slug: PrintableSlug;
+}
+
+const { slug } = Astro.props;
+const printable = printableAt(slug);
+const page = pageAt(printable.path)!;
+const sheets = printableSheets[slug];
+const game = pageAt(printable.game)!;
+const others = printables.filter((item) => item.slug !== slug).map((item) => item.path);
+---
+
+<BaseLayout
+  primer
+  schema={[
+    learningResource({
+      path: printable.path,
+      teaches: printable.teaches,
+      ageRange: '3-8',
+      resourceType: 'Hoja de trabajo',
+      pdf: printable.pdf,
+    }),
+  ]}
+>
+  <PageIntro title={page.title!} lead={printable.lead} />
+
+  <section class="primer-wrap -mt-6 pb-12 lg:pb-16">
+    <a
+      href={printable.pdf}
+      download
+      class="inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-6 font-bold text-white hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="size-5"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"></path>
+      </svg>
+      Descargar PDF gratis ({sheets.length} hojas)
+    </a>
+    <p class="primer-copy mt-3 text-sm">Tamaño carta. Sin registro ni correo.</p>
+  </section>
+
+  <section aria-labelledby="hojas" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="hojas" class="text-2xl leading-tight font-bold">Las hojas</h2>
+    <ul role="list" class="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+      {
+        sheets.map((sheet, index) => (
+          <li>
+            <SheetPreview
+              sheet={sheet}
+              label={`Hoja ${index + 1} de ${sheets.length} de ${printable.name.toLowerCase()}`}
+              class="rounded-sm border border-(--primer-rule) shadow-sm"
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Qué trae</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        {printable.inside.map((item) => <li class="primer-copy">{item}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Cómo usarlas</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-5 marker:font-bold">
+        {printable.howTo.map((item) => <li class="primer-copy">{item}</li>)}
+      </ol>
+      <p class="primer-copy mt-5">
+        Para seguir practicando en el teléfono, mira
+        <a href={printable.game} class="text-link">{game.title}</a>.
+      </p>
+    </div>
+  </section>
+
+  <LinkCards id="mas-imprimibles" title="Más fichas para imprimir" paths={others} />
+  <InstallCta campaign={`imprimible-${slug}`} />
+</BaseLayout>

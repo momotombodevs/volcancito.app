@@ -34,6 +34,13 @@ describe('store availability today', () => {
     expect(schema.downloadUrl).toEqual([PLAY]);
     expect(schema.sameAs).toEqual([PLAY]);
   });
+
+  it('lists the screenshots it is given as absolute URLs', () => {
+    expect(appSchema(['/_astro/silabas.png']).screenshot).toEqual([
+      'https://volcancito.app/_astro/silabas.png',
+    ]);
+    expect(appSchema()).not.toHaveProperty('screenshot');
+  });
 });
 
 describe('when the App Store goes live', () => {

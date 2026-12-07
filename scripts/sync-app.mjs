@@ -14,10 +14,11 @@ const FONT_FILES = [
   ['lexend', '700Bold', 'Lexend_700Bold'],
   ['andika', '700Bold', 'Andika_700Bold'],
 ];
+const PDF_FONT_FILES = new Set(['Lexend_400Regular', 'Lexend_700Bold', 'Andika_700Bold']);
 export const LATIN_UNICODES =
   'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 
-function subsetFont(source, dest) {
+function subsetFont(source, dest, flavor) {
   const result = spawnSync(
     'uvx',
     [
@@ -28,7 +29,7 @@ function subsetFont(source, dest) {
       source,
       `--unicodes=${LATIN_UNICODES}`,
       '--layout-features=*',
-      '--flavor=woff2',
+      ...(flavor ? [`--flavor=${flavor}`] : []),
       `--output-file=${dest}`,
     ],
     { stdio: 'inherit' },
@@ -141,13 +142,26 @@ export function sync(appDir, outDir = ROOT) {
     join(generated, 'art.json'),
     normalizeArt(JSON.parse(read('src/content/data/art.json'))),
   );
+  const data = (name) => JSON.parse(read(`src/content/data/${name}.json`));
+  const syllables = data('syllables');
+  writeJson(join(generated, 'content.json'), {
+    vowels: data('vowels'),
+    alphabet: data('alphabet'),
+    syllables: { consonants: syllables.consonants, examples: syllables.examples },
+    numberWords: data('numbers').words,
+    sentences: data('sentences'),
+    nicaragua: data('nicaragua'),
+    traces: data('traces'),
+    path: data('path').map(({ section, module, name }) => ({ section, module, name })),
+  });
   const fonts = join(outDir, 'src/assets/fonts');
   mkdirSync(fonts, { recursive: true });
+  const pdfFonts = join(fonts, 'pdf');
+  mkdirSync(pdfFonts, { recursive: true });
   for (const [family, weight, file] of FONT_FILES) {
-    subsetFont(
-      join(appDir, 'node_modules/@expo-google-fonts', family, weight, `${file}.ttf`),
-      join(fonts, `${file}.woff2`),
-    );
+    const source = join(appDir, 'node_modules/@expo-google-fonts', family, weight, `${file}.ttf`);
+    subsetFont(source, join(fonts, `${file}.woff2`), 'woff2');
+    if (PDF_FONT_FILES.has(file)) subsetFont(source, join(pdfFonts, `${file}.ttf`));
   }
 }
 

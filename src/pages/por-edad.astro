@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClipPhone from '../components/ClipPhone.astro';
+import InstallCta from '../components/InstallCta.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { caminoSections } from '../lib/learn';
+import { webPage } from '../lib/schema';
+import { screens } from '../lib/screens';
+
+const stages = [
+  {
+    title: 'Para empezar',
+    body: 'Las vocales y contar del 1 al 10. Son los primeros tramos de Mi camino y se juegan solo escuchando y mirando. En Nicaragua, los tres niveles de Educación Inicial reciben a niñas y niños de 3, 4 y 5 años; muchas familias empiezan aquí en esos años.',
+    games: [
+      { href: '/juegos/vocales/', label: 'Vocales' },
+      { href: '/juegos/numeros/', label: 'Números' },
+    ],
+  },
+  {
+    title: 'Cuando ya reconoce las vocales',
+    body: 'Las primeras letras, las sílabas con m, p, s, l, t y n, el trazo de vocales y números, y las sumas hasta 10.',
+    games: [
+      { href: '/juegos/abecedario/', label: 'Abecedario' },
+      { href: '/juegos/silabas/', label: 'Sílabas' },
+      { href: '/juegos/trazar/', label: 'Trazar' },
+    ],
+  },
+  {
+    title: 'Cuando ya lee sílabas',
+    body: 'Oraciones cortas, el resto del abecedario, las sílabas nuevas, las restas y los números hasta el 20. Es lo que se trabaja en primer grado, cuando la lectura pasa de sílabas a palabras y frases.',
+    games: [
+      { href: '/juegos/silabas/', label: 'Sílabas' },
+      { href: '/juegos/numeros/', label: 'Sumas y restas' },
+    ],
+  },
+];
+---
+
+<BaseLayout primer schema={[webPage('/por-edad/')]}>
+  <PageIntro
+    title="Qué jugar de los 3 a los 8 años"
+    lead="Volcancito es para niñas y niños de 3 a 8 años, pero cada niño avanza a su ritmo. Por eso la app no separa los juegos por edad: sigue un orden, Mi camino, que va de las vocales a las oraciones. Si tu hijo está empezando, empieza por las vocales; si ya lee sílabas, puede saltar a lo que le toca."
+  >
+    <ClipPhone
+      screen={screens.camino.src}
+      alt={screens.camino.alt}
+      eager
+      class="primer-phone w-[min(100%,15rem)]"
+    />
+  </PageIntro>
+
+  <section aria-labelledby="etapas" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="etapas" class="text-2xl leading-tight font-bold">Por dónde empezar</h2>
+    <ol role="list" class="mt-5 grid gap-4 lg:grid-cols-3">
+      {
+        stages.map((stage, index) => (
+          <li class="rounded-app-sm border border-(--primer-rule) bg-(--primer-page) p-5">
+            <p class="font-school text-3xl font-bold text-(--primer-muted)">{index + 1}</p>
+            <h3 class="mt-1 text-xl leading-tight font-bold">{stage.title}</h3>
+            <p class="primer-copy mt-2">{stage.body}</p>
+            <p class="mt-3 flex flex-wrap gap-x-4">
+              {stage.games.map((game) => (
+                <a href={game.href} class="inline-flex min-h-11 items-center text-link">
+                  {game.label}
+                </a>
+              ))}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Lo que sí cambia con la edad</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        <li class="primer-copy">Al crear el perfil eliges la edad de tu hijo, de 3 a 8 años.</li>
+        <li class="primer-copy">
+          En Memoria, la edad decide cuántas parejas hay: 3 hasta los 4 años, 4 a los 5 y 6 años, y
+          6 desde los 7.
+        </li>
+        <li class="primer-copy">
+          En la zona de padres puedes elegir de 3 a 10 preguntas por ronda y mostrar las letras en
+          minúscula, en mayúscula o las dos.
+        </li>
+        <li class="primer-copy">
+          «Le cuesta un poco» te muestra lo que más se le dificulta, con un botón para practicarlo.
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Un consejo</h2>
+      <p class="primer-copy mt-3">
+        Si un tramo le cuesta, vuelvan al anterior un par de días. Si lo hace sin esfuerzo, dejen
+        que avance. Cada niño aprende a leer a su tiempo; si algo te preocupa, consúltalo con su
+        maestra o con su pediatra.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="camino-completo" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="camino-completo" class="text-2xl leading-tight font-bold">
+      El orden completo de Mi camino
+    </h2>
+    <ol class="mt-5 grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        caminoSections.map((section) => (
+          <li>
+            <h3 class="font-bold">{section.section}</h3>
+            <p class="primer-copy mt-1 text-sm">{section.names.join(', ')}.</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <InstallCta campaign="por-edad" />
+</BaseLayout>
