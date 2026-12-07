@@ -57,6 +57,9 @@ export default defineConfig({
         "img-src 'self' data:",
         "font-src 'self' data:",
       ],
+      scriptDirective: {
+        resources: ["'self'", 'https://static.cloudflareinsights.com'],
+      },
       styleDirective: {
         resources: [
           { resource: "'self'", kind: 'element' },

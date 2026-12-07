@@ -33,7 +33,7 @@ CLS was 0 on every page. One run of `/` (before) scored 81 and one of `/juegos/`
 What moved the scores:
 
 - **Accessibility.** Production links use `#0B79D0`, 4.17 to 4.37 on the cream backgrounds (AA needs 4.5). The app sync brought `#0A6FBF` (4.82 to 5.2). The legal pages jumped from `h1` to `h3`; their headings are now `h2`.
-- **Best practices.** Production loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js`), injected by the Cloudflare dashboard, and the site's CSP blocks it: a console error, and the analytics records nothing. The local build has no injection, so its 100 holds only once that setting is resolved: turn the injection off, or allow the beacon in the CSP and mention it in `/privacidad/`.
+- **Best practices.** Production loads Cloudflare Web Analytics (`static.cloudflareinsights.com/beacon.min.js`), injected by the Cloudflare dashboard, and the site's CSP blocked it: a console error, and the analytics recorded nothing. Decision (2026-12-06): keep it. The CSP now allows `https://static.cloudflareinsights.com` in `script-src` (beacons go to the site's own `/cdn-cgi/rum`, already covered by `'self'`), and `/privacidad/` says the website counts visits without cookies.
 
 ## Current state
 
@@ -137,7 +137,7 @@ Memoria and Oraciones have little standalone demand [I]; they go on the `/juegos
    13. ¿A qué edad debe aprender a leer un niño y qué app ayuda?
    14. Juegos educativos para niños de 5 años en Android
    15. App infantil segura sin compras ni anuncios
-2. **Cloudflare Web Analytics.** It is switched on for the zone but blocked by the CSP. Turn it off in the dashboard, or keep it and ask for the CSP and privacy-policy change.
+2. **Cloudflare Web Analytics.** After the deploy, open the Web Analytics dashboard and confirm visits arrive.
 3. **Volumes.** Optional: a Keyword Planner export for Nicaragua for the intents in the keyword map.
 
 ## Sources
