@@ -175,7 +175,7 @@ export const pages: readonly Page[] = [
     path: '/palabras-de-nicaragua/',
     label: 'Mi Nicaragua: las 20 fichas de Volcancito',
     crumb: 'Mi Nicaragua',
-    title: 'Animales, comidas y lugares de Nicaragua',
+    title: 'Mi Nicaragua: fichas del país para niños',
     description:
       'El guardabarranco, el sacuanjoche, el gallo pinto, Ometepe y el Güegüense: las 20 fichas de Nicaragua que tu hijo encuentra en Volcancito.',
     og: { art: ['guardabarranco', 'sacuanjoche', 'volcan', 'gueguense'] },

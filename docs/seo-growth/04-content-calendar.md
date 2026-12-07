@@ -45,7 +45,7 @@ What each guide adds that current top results (Spain and Mexico blogs, PDFs, You
 
 1. **Vocales:** vowel words a Nicaraguan child already knows, a free printable without ads, and a 10-minute daily routine.
 2. **Vacaciones:** a plan sized to Nicaragua's December break, not a generic summer list.
-3. **Mi Nicaragua:** no children's resource online groups these animals, foods and places for young readers [O, baseline: "YouTube has nothing for kids"].
+3. **Mi Nicaragua:** no children's resource online groups these animals, plants, foods, places and traditions for young readers [O, baseline: "YouTube has nothing for kids"].
 4. **Contar:** counting with objects found in a Nicaraguan home (frijoles, tapitas, mangos), and the 1 to 20 range the app uses.
 5. **Método silábico:** the order of syllable families the app actually uses (m, p, s, l, t, n, d, r, c, g, j, v, b, f, ch, ll, ñ), with words for each.
 6. **Trazo:** where to start each letter (the app's "empieza en el punto rojo y sigue la línea" [O, screenshot]), plus a free tracing sheet.
