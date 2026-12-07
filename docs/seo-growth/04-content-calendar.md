@@ -17,21 +17,21 @@ Labels: **[O]** observed, **[I]** inferred or estimated. Search demand comes fro
 
 Weeks start on Monday. "Video" refers to the scripts further down.
 
-| Week of    | Guide (Spanish title)                                                         | Kind                         | Target query                                                           | Game page                        | Printable                                   | Play campaign                   | Video and social                      |
-| ---------- | ----------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------- | -------------------------------- | ------------------------------------------- | ------------------------------- | ------------------------------------- |
-| 2026-12-07 | Cómo enseñar las vocales en casa                                              | Long guide, searchable       | cómo enseñar las vocales; juegos para aprender las vocales             | `/juegos/vocales/`               | Vocales                                     | `guia-como-ensenar-las-vocales` | Video 1                               |
-| 2026-12-14 | Vacaciones de diciembre: 10 minutos al día para no olvidar las letras         | Short, searchable            | actividades para niños en vacaciones; repasar en vacaciones preescolar | `/juegos/`                       | Vocales; trazo de letras y números          | `guia-vacaciones`               | Video 4                               |
-| 2026-12-21 | Palabras de Nicaragua para aprender a leer: guardabarranco, sacuanjoche y más | Short, shareable             | palabras de Nicaragua para niños; app educativa Nicaragua              | `/palabras-de-nicaragua/`        | Fichas de palabras de Nicaragua             | `guia-palabras-nicaragua`       | Video 5                               |
-| 2026-12-28 | Juegos para aprender los números sin pantalla                                 | Long guide, searchable       | aprender a contar del 1 al 10; enseñar a contar a un niño              | `/juegos/numeros/`               | Hojas de trazo de letras y números          | `guia-numeros-sin-pantalla`     | WhatsApp card                         |
-| 2027-01-04 | Método silábico paso a paso: ma, me, mi, mo, mu                               | Long guide, searchable       | método silábico; sílabas ma me mi mo mu                                | `/juegos/silabas/`               | Sílabas ma, me, mi, mo, mu                  | `guia-metodo-silabico`          | Video 2                               |
-| 2027-01-11 | Hojas de trazo: cómo ayudar a tu hijo a trazar letras y números               | Short, searchable            | hojas de trazo letras y números; trazar letras                         | `/juegos/trazar/`                | Trazo de letras y números                   | `guia-trazo`                    | Video 4 (repost)                      |
-| 2027-01-18 | Preparar a tu hijo para el preescolar: lo que puedes practicar en casa        | Short, searchable            | preparar a mi hijo para el preescolar; Educación Inicial               | `/por-edad/`                     | Vocales                                     | `guia-preescolar`               | WhatsApp card                         |
-| 2027-01-25 | Antes de primer grado: vocales, sílabas y números para repasar en casa        | Short, searchable            | preparar a mi hijo para primer grado                                   | `/por-edad/`, `/juegos/silabas/` | Sílabas ma, me, mi, mo, mu                  | `guia-primer-grado`             | Video 6                               |
-| 2027-02-01 | Lectoescritura en preescolar: ideas para maestras y maestros                  | Short, searchable (teachers) | lectoescritura preescolar; actividades de lectoescritura               | `/para-maestros/`                | Kit de aula (los 4 imprimibles y el afiche) | `guia-maestros`                 | School email (`05-awareness-plan.md`) |
-| 2027-02-08 | Sumas y restas hasta 10 con frijoles, tapitas y los dedos                     | Short, searchable            | sumas para niños; restas para niños                                    | `/juegos/numeros/`               | None yet (candidate: hoja de sumas)         | `guia-sumas`                    | Video 3                               |
-| 2027-02-15 | El abecedario en español: cómo enseñarlo letra por letra                      | Short, searchable            | aprender el abecedario; abecedario para niños                          | `/juegos/abecedario/`            | Trazo de letras y números                   | `guia-abecedario`               | Facebook post                         |
-| 2027-02-22 | ¿A qué edad aprende a leer un niño?                                           | Short, searchable            | a qué edad aprende a leer un niño (AI question 13 in `01-baseline.md`) | `/por-edad/`                     | Vocales; sílabas                            | `guia-edad-leer`                | Facebook post                         |
-| 2027-03-01 | Cómo elegir una app educativa para tu hijo: 7 preguntas antes de descargar    | Short, shareable             | app educativa sin anuncios; app infantil segura (AI question 15)       | `/`                              | None                                        | `guia-elegir-app`               | WhatsApp card                         |
+| Week of    | Guide (Spanish title)                                                      | Kind                         | Target query                                                           | Game page                        | Printable                                   | Play campaign                   | Video and social                      |
+| ---------- | -------------------------------------------------------------------------- | ---------------------------- | ---------------------------------------------------------------------- | -------------------------------- | ------------------------------------------- | ------------------------------- | ------------------------------------- |
+| 2026-12-07 | Cómo enseñar las vocales en casa                                           | Long guide, searchable       | cómo enseñar las vocales; juegos para aprender las vocales             | `/juegos/vocales/`               | Vocales                                     | `guia-como-ensenar-las-vocales` | Video 1                               |
+| 2026-12-14 | Vacaciones de diciembre: 10 minutos al día para no olvidar las letras      | Short, searchable            | actividades para niños en vacaciones; repasar en vacaciones preescolar | `/juegos/`                       | Vocales; trazo de letras y números          | `guia-vacaciones`               | Video 4                               |
+| 2026-12-21 | Fichas de Nicaragua para niños: guardabarranco, sacuanjoche y más          | Short, shareable             | animales de Nicaragua para niños; app educativa Nicaragua              | `/palabras-de-nicaragua/`        | Fichas de Nicaragua                         | `guia-palabras-nicaragua`       | Video 5                               |
+| 2026-12-28 | Juegos para aprender los números sin pantalla                              | Long guide, searchable       | aprender a contar del 1 al 10; enseñar a contar a un niño              | `/juegos/numeros/`               | Hojas de trazo de letras y números          | `guia-numeros-sin-pantalla`     | WhatsApp card                         |
+| 2027-01-04 | Método silábico paso a paso: ma, me, mi, mo, mu                            | Long guide, searchable       | método silábico; sílabas ma me mi mo mu                                | `/juegos/silabas/`               | Sílabas ma, me, mi, mo, mu                  | `guia-metodo-silabico`          | Video 2                               |
+| 2027-01-11 | Hojas de trazo: cómo ayudar a tu hijo a trazar letras y números            | Short, searchable            | hojas de trazo letras y números; trazar letras                         | `/juegos/trazar/`                | Trazo de letras y números                   | `guia-trazo`                    | Video 4 (repost)                      |
+| 2027-01-18 | Preparar a tu hijo para el preescolar: lo que puedes practicar en casa     | Short, searchable            | preparar a mi hijo para el preescolar; Educación Inicial               | `/por-edad/`                     | Vocales                                     | `guia-preescolar`               | WhatsApp card                         |
+| 2027-01-25 | Antes de primer grado: vocales, sílabas y números para repasar en casa     | Short, searchable            | preparar a mi hijo para primer grado                                   | `/por-edad/`, `/juegos/silabas/` | Sílabas ma, me, mi, mo, mu                  | `guia-primer-grado`             | Video 6                               |
+| 2027-02-01 | Lectoescritura en preescolar: ideas para maestras y maestros               | Short, searchable (teachers) | lectoescritura preescolar; actividades de lectoescritura               | `/para-maestros/`                | Kit de aula (los 4 imprimibles y el afiche) | `guia-maestros`                 | School email (`05-awareness-plan.md`) |
+| 2027-02-08 | Sumas y restas hasta 10 con frijoles, tapitas y los dedos                  | Short, searchable            | sumas para niños; restas para niños                                    | `/juegos/numeros/`               | None yet (candidate: hoja de sumas)         | `guia-sumas`                    | Video 3                               |
+| 2027-02-15 | El abecedario en español: cómo enseñarlo letra por letra                   | Short, searchable            | aprender el abecedario; abecedario para niños                          | `/juegos/abecedario/`            | Trazo de letras y números                   | `guia-abecedario`               | Facebook post                         |
+| 2027-02-22 | ¿A qué edad aprende a leer un niño?                                        | Short, searchable            | a qué edad aprende a leer un niño (AI question 13 in `01-baseline.md`) | `/por-edad/`                     | Vocales; sílabas                            | `guia-edad-leer`                | Facebook post                         |
+| 2027-03-01 | Cómo elegir una app educativa para tu hijo: 7 preguntas antes de descargar | Short, shareable             | app educativa sin anuncios; app infantil segura (AI question 15)       | `/`                              | None                                        | `guia-elegir-app`               | WhatsApp card                         |
 
 Timing notes [I]:
 
@@ -45,7 +45,7 @@ What each guide adds that current top results (Spain and Mexico blogs, PDFs, You
 
 1. **Vocales:** vowel words a Nicaraguan child already knows, a free printable without ads, and a 10-minute daily routine.
 2. **Vacaciones:** a plan sized to Nicaragua's December break, not a generic summer list.
-3. **Palabras de Nicaragua:** no children's resource online groups these words for early reading [O, baseline: "YouTube has nothing for kids"].
+3. **Mi Nicaragua:** no children's resource online groups these animals, foods and places for young readers [O, baseline: "YouTube has nothing for kids"].
 4. **Contar:** counting with objects found in a Nicaraguan home (frijoles, tapitas, mangos), and the 1 to 20 range the app uses.
 5. **Método silábico:** the order of syllable families the app actually uses (m, p, s, l, t, n, d, r, c, g, j, v, b, f, ch, ll, ñ), with words for each.
 6. **Trazo:** where to start each letter (the app's "empieza en el punto rojo y sigue la línea" [O, screenshot]), plus a free tracing sheet.
@@ -126,16 +126,16 @@ Post text: `Sumas y restas hasta 10, con dibujos para contar.`
 
 Post text: `Practica el trazo de letras y números con el dedo. Gratis y sin anuncios.`
 
-### Video 5: Palabras de Nicaragua
+### Video 5: Mi Nicaragua
 
-| Time    | Shot                                                  | Voice-over                                           | On-screen text                          |
-| ------- | ----------------------------------------------------- | ---------------------------------------------------- | --------------------------------------- |
-| 0-3 s   | Mi Nicaragua: the guardabarranco card                 | Guardabarranco, sacuanjoche, gallo pinto.            | `Palabras de aquí para aprender a leer` |
-| 3-15 s  | Tap through cards: sacuanjoche, mono congo, Momotombo | Tu hijo aprende a leer con palabras que oye en casa. | `sacuanjoche · mono congo · Momotombo`  |
-| 15-24 s | The sentence game ordering «el guardabarranco canta»  | Y después las lee en oraciones cortas.               | `«el guardabarranco canta»`             |
-| 24-30 s | End card                                              | Volcancito. Gratis en Google Play.                   | `Gratis en Google Play`                 |
+| Time    | Shot                                                  | Voice-over                                  | On-screen text                         |
+| ------- | ----------------------------------------------------- | ------------------------------------------- | -------------------------------------- |
+| 0-3 s   | Mi Nicaragua: the guardabarranco card                 | Guardabarranco, sacuanjoche, gallo pinto.   | `Mi Nicaragua: 20 fichas`              |
+| 3-15 s  | Tap through cards: sacuanjoche, mono congo, Momotombo | Tu hijo toca una ficha y escucha dos datos. | `sacuanjoche · mono congo · Momotombo` |
+| 15-24 s | The sentence game ordering «el guardabarranco canta»  | Y después lee oraciones cortas con ellas.   | `«el guardabarranco canta»`            |
+| 24-30 s | End card                                              | Volcancito. Gratis en Google Play.          | `Gratis en Google Play`                |
 
-Post text: `Guardabarranco, sacuanjoche, gallo pinto: palabras de Nicaragua para aprender a leer.`
+Post text: `Guardabarranco, sacuanjoche, gallo pinto: las fichas de Mi Nicaragua en Volcancito.`
 
 ### Video 6: Zona de padres
 
@@ -155,7 +155,7 @@ Post text: `Sin anuncios, sin compras y con límite de tiempo que eliges tú.`
 **Honesty note.** The vowel words in the app (abeja, araña, avión...) are general Spanish, not Nicaraguan words [O, `volcancito/src/content/data/vowels.json`]. The Nicaraguan part is the bridge, which uses Mi Nicaragua cards. Title it so it does not promise more:
 
 - Title: `Canción de las vocales con dibujos | a e i o u | Volcancito`
-- Description first line: `Canta las vocales con palabras y dibujos, y encuentra las vocales en palabras de Nicaragua como guardabarranco y Ometepe.`
+- Description first line: `Canta las vocales con palabras y dibujos, y encuentra las vocales en guardabarranco y Ometepe.`
 
 ### Lyrics draft (Spanish)
 

@@ -267,7 +267,7 @@ export const printables: Printable[] = [
     slug: 'palabras-de-nicaragua',
     path: '/imprimibles/palabras-de-nicaragua/',
     pdf: '/imprimibles/palabras-de-nicaragua.pdf',
-    name: 'Fichas de palabras de Nicaragua',
+    name: 'Fichas de Nicaragua',
     lead: 'Veinte fichas gratis en PDF para recortar: el guardabarranco, el sacuanjoche, el madroño, el gallo pinto, Ometepe, el Güegüense y más. Cada ficha trae su dibujo y los dos datos que cuenta la app.',
     inside: [
       'Cinco hojas con cuatro fichas cada una.',

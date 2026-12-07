@@ -2,9 +2,8 @@ export const site = {
   name: 'Volcancito',
   url: 'https://volcancito.app',
   title: 'App para aprender a leer y contar, jugando · Volcancito',
-  homeSocialTitle: 'Volcancito · Aprender a leer con palabras de Nicaragua',
   description:
-    'App gratis para niñas y niños de 3 a 8 años. Juegos de letras y números con dibujos, voz y palabras de Nicaragua. Sin anuncios ni compras dentro de la app.',
+    'App gratis para niñas y niños de 3 a 8 años. Juegos de vocales, sílabas, números y trazos, con dibujos y voz. Sin anuncios ni compras dentro de la app.',
   supportEmail: 'soporte@momotombo.dev',
   studio: {
     name: 'Momotombo Devs',
@@ -22,7 +21,7 @@ export const site = {
 export const nav = [
   { href: '/juegos/', label: 'Juegos' },
   { href: '/imprimibles/', label: 'Imprimibles' },
-  { href: '/palabras-de-nicaragua/', label: 'Palabras de Nicaragua' },
+  { href: '/palabras-de-nicaragua/', label: 'Mi Nicaragua' },
   { href: '/ayuda/', label: 'Ayuda' },
 ] as const;
 
@@ -39,7 +38,7 @@ export const footerColumns = [
   {
     title: 'Volcancito',
     links: [
-      { href: '/palabras-de-nicaragua/', label: 'Palabras de Nicaragua' },
+      { href: '/palabras-de-nicaragua/', label: 'Mi Nicaragua' },
       { href: '/para-maestros/', label: 'Para maestros' },
       { href: '/prensa/', label: 'Prensa' },
     ],
@@ -79,7 +78,7 @@ export const pages: readonly Page[] = [
     crumb: 'Juegos',
     title: 'Juegos para aprender a leer y contar',
     description:
-      'Los nueve juegos de Volcancito: vocales, abecedario, sílabas, números, sumas y restas, memoria, trazos, oraciones y palabras de Nicaragua. Gratis.',
+      'Los nueve juegos de Volcancito: vocales, abecedario, sílabas, números, sumas y restas, memoria, trazos, oraciones y Mi Nicaragua. Gratis.',
     og: { glyphs: 'a1', art: ['abeja', 'guardabarranco'] },
   },
   {
@@ -133,7 +132,7 @@ export const pages: readonly Page[] = [
     crumb: 'Imprimibles',
     title: 'Fichas para imprimir: vocales, sílabas y trazos',
     description:
-      'Hojas gratis en PDF para practicar en casa o en clase: vocales, sílabas ma me mi mo mu, trazo de letras y números, y fichas de palabras de Nicaragua.',
+      'Hojas gratis en PDF para practicar en casa o en clase: vocales, sílabas ma me mi mo mu, trazo de letras y números, y fichas de Nicaragua para recortar.',
     og: { glyphs: 'a1', art: ['sacuanjoche', 'abeja'] },
   },
   {
@@ -165,18 +164,18 @@ export const pages: readonly Page[] = [
   },
   {
     path: '/imprimibles/palabras-de-nicaragua/',
-    label: 'Fichas de palabras de Nicaragua (PDF)',
-    crumb: 'Palabras de Nicaragua',
-    title: 'Fichas de palabras de Nicaragua (PDF)',
+    label: 'Fichas de Nicaragua para imprimir (PDF)',
+    crumb: 'Fichas de Nicaragua',
+    title: 'Fichas de Nicaragua para imprimir (PDF gratis)',
     description:
       'Veinte fichas gratis para recortar: guardabarranco, sacuanjoche, gallo pinto, Güegüense y más, cada una con su dibujo y dos datos para leer juntos.',
     og: { art: ['guardabarranco', 'sacuanjoche', 'gallo-pinto', 'gueguense'] },
   },
   {
     path: '/palabras-de-nicaragua/',
-    label: 'Palabras de Nicaragua en Volcancito',
-    crumb: 'Palabras de Nicaragua',
-    title: 'Palabras de Nicaragua para niños',
+    label: 'Mi Nicaragua: las 20 fichas de Volcancito',
+    crumb: 'Mi Nicaragua',
+    title: 'Animales, comidas y lugares de Nicaragua',
     description:
       'El guardabarranco, el sacuanjoche, el gallo pinto, Ometepe y el Güegüense: las 20 fichas de Nicaragua que tu hijo encuentra en Volcancito.',
     og: { art: ['guardabarranco', 'sacuanjoche', 'volcan', 'gueguense'] },

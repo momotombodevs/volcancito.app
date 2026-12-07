@@ -48,10 +48,10 @@ Words left out: `gratis` (price words are a review risk in metadata [I]), `abc` 
 
 ## Promotional text (170)
 
-Can be changed without a new build [I]. Draft (158 characters):
+Can be changed without a new build [I]. Draft (140 characters):
 
 ```text
-Tu hijo aprende vocales, sílabas, números y trazos con palabras de Nicaragua. Gratis, sin anuncios y con una Zona de padres para elegir cuánto juega cada día.
+Tu hijo aprende vocales, sílabas, números y trazos jugando. Gratis, sin anuncios y con una Zona de padres para elegir cuánto juega cada día.
 ```
 
 Rotate it for moments in the calendar, for example back to school in late January (`04-content-calendar.md`).
@@ -76,7 +76,7 @@ QUÉ APRENDE TU HIJO
 • Un juego de memoria.
 
 MI NICARAGUA
-Tu hijo aprende palabras de Nicaragua con tarjetas de animales, plantas, comidas, lugares y tradiciones del país: el guardabarranco, el sacuanjoche, el madroño, el mono congo, el garrobo, la tortuga paslama, la lapa roja, el perezoso, el jaguar, el tucán, el malinche, el cacao, el gallo pinto, el quesillo, el nacatamal, el volcán Momotombo, el lago Xolotlán, Ometepe, el Güegüense y la marimba.
+Tu hijo conoce Nicaragua con tarjetas de animales, plantas, comidas, lugares y tradiciones del país: el guardabarranco, el sacuanjoche, el madroño, el mono congo, el garrobo, la tortuga paslama, la lapa roja, el perezoso, el jaguar, el tucán, el malinche, el cacao, el gallo pinto, el quesillo, el nacatamal, el volcán Momotombo, el lago Xolotlán, Ometepe, el Güegüense y la marimba.
 
 EN CASA, JUNTO CON EL PREESCOLAR
 Volcancito sirve para que tu hijo practique en casa mientras aprende a leer en preescolar o en primer grado: vocales, sílabas, trazos y números. Es práctica extra: no reemplaza la escuela ni a su maestra o maestro.

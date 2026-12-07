@@ -33,17 +33,17 @@ Play's metadata policy bans prices or promotions ("gratis"), rankings ("#1", "me
 
 ## Short description (80 characters)
 
-| Option | Text                                                                           | Chars | Pairs with | Notes                                                                                                                                           |
-| ------ | ------------------------------------------------------------------------------ | ----- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1      | `Aprende a leer y contar jugando: vocales, sílabas, números, sumas y trazos.`  | 75    | Title B    | Closest to today's text; swaps "letras" for "vocales". Carries "contar", "números" and "sumas" that title B drops. **Recommended with B.**      |
-| 2      | `Vocales, abecedario, sílabas ma me mi mo mu y números para preescolar.`       | 70    | Title A    | Keyword-dense without stuffing; "preescolar" is the term parents and MINED use [O, baseline]. **Recommended if you keep A.**                    |
-| 3      | `Aprender a leer y contar con palabras de Nicaragua. Sin anuncios ni compras.` | 76    | A or B     | Leads with the positioning. Converts on trust rather than on keywords [I]. Good candidate for a store listing experiment against option 1 or 2. |
+| Option | Text                                                                          | Chars | Pairs with | Notes                                                                                                                                                  |
+| ------ | ----------------------------------------------------------------------------- | ----- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1      | `Aprende a leer y contar jugando: vocales, sílabas, números, sumas y trazos.` | 75    | Title B    | Closest to today's text; swaps "letras" for "vocales". Carries "contar", "números" and "sumas" that title B drops. **Recommended with B.**             |
+| 2      | `Vocales, abecedario, sílabas ma me mi mo mu y números para preescolar.`      | 70    | Title A    | Keyword-dense without stuffing; "preescolar" is the term parents and MINED use [O, baseline]. **Recommended if you keep A.**                           |
+| 3      | `Leer y contar jugando, con fichas del guardabarranco y el gallo pinto.`      | 70    | A or B     | Leads with the Mi Nicaragua cards. Converts on trust rather than on keywords [I]. Good candidate for a store listing experiment against option 1 or 2. |
 
 A fourth variant puts "gratis" up front: `Juegos gratis para aprender a leer y contar: vocales, sílabas y números.` (72). The metadata policy text bans price wording in the title, icon and developer name only [O]; I could not confirm whether Google also discourages it in the short description, so treat this one as a risk and test it last [I].
 
 ## Full description (4000 characters)
 
-2,547 characters including spaces and line breaks, leaving room for later additions. It uses each target phrase once or twice in a sentence a parent would read: aprender a leer, vocales, abecedario, sílabas ma me mi mo mu, números, sumas, trazar letras, preescolar, gratis, sin anuncios, sin internet, palabras de Nicaragua. Facts come only from `store-listing.md`, the screenshots and the product brief.
+2,547 characters including spaces and line breaks, leaving room for later additions. It uses each target phrase once or twice in a sentence a parent would read: aprender a leer, vocales, abecedario, sílabas ma me mi mo mu, números, sumas, trazar letras, preescolar, gratis, sin anuncios, sin internet, Mi Nicaragua. Facts come only from `store-listing.md`, the screenshots and the product brief.
 
 ```text
 Volcancito ayuda a niñas y niños de 3 a 8 años a aprender a leer y contar jugando, con palabras que oyen en casa: guardabarranco, sacuanjoche, gallo pinto. Es gratis, sin anuncios y sin compras dentro de la app.
@@ -61,7 +61,7 @@ QUÉ APRENDE TU HIJO
 • Un juego de memoria.
 
 MI NICARAGUA
-Tu hijo aprende palabras de Nicaragua con tarjetas de animales, plantas, comidas, lugares y tradiciones del país: el guardabarranco, el sacuanjoche, el madroño, el mono congo, el garrobo, la tortuga paslama, la lapa roja, el perezoso, el jaguar, el tucán, el malinche, el cacao, el gallo pinto, el quesillo, el nacatamal, el volcán Momotombo, el lago Xolotlán, Ometepe, el Güegüense y la marimba.
+Tu hijo conoce Nicaragua con tarjetas de animales, plantas, comidas, lugares y tradiciones del país: el guardabarranco, el sacuanjoche, el madroño, el mono congo, el garrobo, la tortuga paslama, la lapa roja, el perezoso, el jaguar, el tucán, el malinche, el cacao, el gallo pinto, el quesillo, el nacatamal, el volcán Momotombo, el lago Xolotlán, Ometepe, el Güegüense y la marimba.
 
 EN CASA, JUNTO CON EL PREESCOLAR
 Volcancito sirve para que tu hijo practique en casa mientras aprende a leer en preescolar o en primer grado: vocales, sílabas, trazos y números. Es práctica extra: no reemplaza la escuela ni a su maestra o maestro.
@@ -104,7 +104,7 @@ Order stays as today: home, syllables, subtraction, tracing, path, parents area.
 | 4   | Tracing (`04-trazar.png`)     | `Traza letras y números con el dedo` (34) | `Todo el abecedario y del 1 al 9`          | Writing practice                          |
 | 5   | Path (`05-camino.png`)        | `Un nivel corto cada día` (23)            | `Con estrellas y stickers`                 | A small daily habit, not hours            |
 | 6   | Parents (`06-zona-de-padres`) | `Tú decides cuánto tiempo juega` (30)     | `Zona de padres con límite diario`         | Control for the adult                     |
-| 7   | New: a Mi Nicaragua card      | `Palabras de Nicaragua` (21)              | `guardabarranco, sacuanjoche, gallo pinto` | The thing no competitor has [I, baseline] |
+| 7   | New: a Mi Nicaragua card      | `Mi Nicaragua` (12)                       | `guardabarranco, sacuanjoche, gallo pinto` | The thing no competitor has [I, baseline] |
 | 8   | New: Oraciones                | `Lee oraciones cortas` (20)               | `«el guardabarranco canta»`                | Progress past syllables                   |
 
 Notes:
@@ -119,7 +119,7 @@ Keep the current layout (icon left, wordmark right) and replace the tagline with
 
 ```text
 Aprende a leer y contar jugando
-Vocales, sílabas y números con palabras de Nicaragua
+Vocales, sílabas, números y trazos
 ```
 
 Keep text away from the centre of the image: when a promo video is attached, Play draws a play button over the feature graphic [I]. No "gratis" or ranking words in the graphic, to stay clear of the same metadata rules as the title [I].

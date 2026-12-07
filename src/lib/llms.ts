@@ -61,7 +61,7 @@ export const llmsFullTxt = (updated = today()) =>
       game.camino,
       '',
     ]),
-    '## Palabras de Nicaragua',
+    '## Mi Nicaragua',
     '',
     ...nicaraguaCards.map(
       (card) => `- ${card.name}${card.tag ? ` (${card.tag})` : ''}: ${card.facts.join(' ')}`,
