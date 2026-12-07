@@ -1,5 +1,5 @@
 import { faq, helpIntro, helpTopics, legal, modules, parentPoints } from './content';
-import { absoluteUrl as link, availableStores, pages, prelaunchNotice, site } from './site';
+import { absoluteUrl as link, availableStores, comingSoonNotice, pages, site } from './site';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -11,9 +11,9 @@ const summary = (updated: string) => [
   `Actualizado: ${updated}`,
   '',
   `${site.studio.name} hace Volcancito en Nicaragua. Los niños practican con vocales, trazos y oraciones. Los juegos que ya están en el teléfono funcionan sin conexión. La app es gratis y no tiene anuncios ni compras.`,
-  availableStores.length
-    ? availableStores.map((store) => `[${store.name}](${store.url})`).join(' · ')
-    : prelaunchNotice,
+  [...availableStores.map((store) => `[${store.name}](${store.url})`), comingSoonNotice]
+    .filter(Boolean)
+    .join(' · '),
   '',
   '## Juegos',
   '',
