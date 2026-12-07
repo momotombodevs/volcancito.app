@@ -7,7 +7,7 @@ const organization = { '@id': `${site.studio.url}/#organization` };
 const app = { '@id': `${site.url}/#app` };
 const website = { '@id': `${site.url}/#website` };
 
-export function appSchema() {
+export function appSchema(screenshots: string[] = []) {
   const listings = availableStores.map((store) => store.url);
   return {
     '@context': context,
@@ -29,9 +29,7 @@ export function appSchema() {
     author: organization,
     publisher: organization,
     image: absoluteUrl('/og.png'),
-    screenshot: ['02-silabas', '03-restas', '04-trazar'].map((name) =>
-      absoluteUrl(`/prensa/${name}.png`),
-    ),
+    ...(screenshots.length > 0 && { screenshot: screenshots.map((path) => absoluteUrl(path)) }),
     ...(listings.length > 0 && {
       installUrl: listings[0],
       downloadUrl: listings,
