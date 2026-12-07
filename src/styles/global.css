@@ -108,7 +108,7 @@
   .text-link {
     @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-4;
   }
-  .prose-legal h3 {
+  .prose-legal h2 {
     @apply mt-8 mb-2 text-heading font-bold;
   }
   .prose-legal p,
