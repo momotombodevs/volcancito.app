@@ -8,11 +8,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 export const INDEXNOW_KEY = 'ba8f52e5a8ace6cf95bdf9273edecb6c';
 
-export function sitemapUrls(xml) {
+function sitemapUrls(xml) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
 }
 
-export function indexNowPayload(siteUrl, urlList) {
+function indexNowPayload(siteUrl, urlList) {
   const origin = new URL(siteUrl);
   return {
     host: origin.hostname,

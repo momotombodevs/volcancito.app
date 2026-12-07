@@ -148,6 +148,10 @@ describe('invariant: normalizeShape keeps every field and defaults the stroke to
       }),
     );
   });
+
+  it('rejects unknown kinds', () => {
+    expect(() => normalizeShape(['x', 1])).toThrow('Unknown art shape kind');
+  });
 });
 
 function unicodeRanges(spec) {
