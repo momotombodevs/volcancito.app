@@ -1,5 +1,6 @@
 import { faq, helpIntro, helpTopics, legal, modules, parentPoints } from './content';
-import { absoluteUrl as link, availableStores, comingSoonNotice, pages, site } from './site';
+import { absoluteUrl as link, pages, site } from './site';
+import { availableStores, comingSoonNotice } from './stores';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
