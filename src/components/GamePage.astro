@@ -1,0 +1,134 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Art from './Art.astro';
+import ClipPhone from './ClipPhone.astro';
+import InstallCta from './InstallCta.astro';
+import LinkCards from './LinkCards.astro';
+import PageIntro from './PageIntro.astro';
+import SheetPreview from './SheetPreview.astro';
+import { gameAt, games, printableAt } from '../lib/learn';
+import { printableSheets } from '../lib/printables';
+import { learningResource } from '../lib/schema';
+import { pageAt } from '../lib/site';
+
+interface Props {
+  path: string;
+  phone?: ComponentProps<typeof ClipPhone>;
+}
+
+const { path, phone } = Astro.props;
+const game = gameAt(path);
+const page = pageAt(path)!;
+const printable = printableAt(game.printable);
+const others = games.filter((item) => item.path !== path).map((item) => item.path);
+const slug = path.split('/').at(-2);
+---
+
+<BaseLayout
+  primer
+  schema={[
+    learningResource({
+      path,
+      teaches: game.teaches,
+      ageRange: '3-8',
+      resourceType: 'Juego educativo',
+    }),
+  ]}
+>
+  <PageIntro title={page.title!} lead={game.lead}>
+    {phone && <ClipPhone {...phone} eager class="primer-phone w-[min(100%,15rem)]" />}
+  </PageIntro>
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Cómo es una ronda</h2>
+      <ol class="mt-4 list-decimal space-y-3 pl-5 marker:font-bold">
+        {game.round.map((step) => <li class="primer-copy">{step}</li>)}
+      </ol>
+      <p class="primer-copy mt-4">
+        Cada ronda trae 5 preguntas. En la zona de padres puedes cambiarlo de 3 a 10.
+      </p>
+    </div>
+    <div class="space-y-8">
+      <div>
+        <h2 class="text-2xl leading-tight font-bold">Qué practica tu hijo</h2>
+        <ul class="mt-4 space-y-2">
+          {
+            game.practice.map((item) => (
+              <li class="primer-copy flex gap-3">
+                <span
+                  aria-hidden="true"
+                  class:list={['mt-2 size-2.5 shrink-0 rounded-full', game.color]}
+                />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl leading-tight font-bold">En qué orden aparece</h2>
+        <p class="primer-copy mt-3">{game.camino}</p>
+      </div>
+    </div>
+  </section>
+
+  {
+    game.words.length > 0 && (
+      <section aria-labelledby="palabras-juego" class="primer-wrap pb-12 lg:pb-16">
+        <h2 id="palabras-juego" class="text-2xl leading-tight font-bold">
+          Algunas palabras del juego
+        </h2>
+        <ul role="list" class="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-6">
+          {game.words.map((word) => (
+            <li class="flex flex-col items-center gap-2 rounded-app-sm border border-(--primer-rule) bg-white p-3">
+              <Art id={word.art} size={72} class="h-auto w-full max-w-18" />
+              <span class="font-school text-lg font-bold">{word.word}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <slot />
+
+  <section
+    class="primer-wrap grid items-start gap-10 pb-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:pb-16"
+  >
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Para practicar en casa</h2>
+      <ul class="mt-4 space-y-3">
+        {
+          game.tips.map((tip) => (
+            <li class="primer-copy border-l-4 border-(--primer-rule) pl-4">{tip}</li>
+          ))
+        }
+      </ul>
+      {
+        game.guide && (
+          <p class="mt-5">
+            <a href={game.guide} class="inline-flex min-h-11 items-center text-link">
+              Lee la guía: {pageAt(game.guide)?.title}
+            </a>
+          </p>
+        )
+      }
+    </div>
+    <a
+      href={printable.path}
+      class="group block rounded-app-sm border border-(--primer-rule) bg-(--primer-page) p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      <SheetPreview
+        sheet={printableSheets[printable.slug][0]}
+        label={`Primera hoja de ${printable.name.toLowerCase()}`}
+        class="rounded-sm border border-(--primer-rule)"
+      />
+      <span class="mt-3 block font-bold group-hover:underline">{printable.name} (PDF gratis)</span>
+    </a>
+  </section>
+
+  <LinkCards id="otros-juegos" title="Otros juegos de Volcancito" paths={others} />
+  <InstallCta campaign={`juego-${slug}`} />
+</BaseLayout>

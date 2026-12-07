@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClipPhone from '../components/ClipPhone.astro';
+import InstallCta from '../components/InstallCta.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { modules } from '../lib/content';
+import { sentenceCount } from '../lib/learn';
+import { itemList, webPage } from '../lib/schema';
+import { screens } from '../lib/screens';
+
+const linked = [...new Set(modules.flatMap((item) => ('href' in item ? [item.href] : [])))];
+const details: Partial<Record<(typeof modules)[number]['name'], string>> = {
+  Memoria:
+    'Las parejas cambian con la edad del perfil: 3 parejas hasta los 4 años, 4 parejas a los 5 y 6 años, y 6 parejas desde los 7.',
+  Oraciones: `Son ${sentenceCount} oraciones de 3 a 5 palabras. Si una palabra no va en ese lugar, tu hijo escucha «Esa no va ahí. Escucha otra vez».`,
+};
+---
+
+<BaseLayout primer schema={[webPage('/juegos/', 'CollectionPage'), itemList(linked)]}>
+  <PageIntro
+    title="Juegos para aprender a leer y contar"
+    lead="Volcancito tiene nueve juegos para niñas y niños de 3 a 8 años: vocales, abecedario, sílabas, números, sumas y restas, memoria, trazos, oraciones y palabras de Nicaragua. Todos son gratis, no tienen anuncios y la voz lee cada pregunta, así que tu hijo puede jugar aunque todavía no sepa leer."
+  >
+    <ClipPhone
+      screen={screens.inicio.src}
+      alt={screens.inicio.alt}
+      eager
+      class="primer-phone w-[min(100%,15rem)]"
+    />
+  </PageIntro>
+
+  <section aria-labelledby="los-juegos" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="los-juegos" class="sr-only">Los nueve juegos</h2>
+    <ul role="list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        modules.map((item) => (
+          <li class="relative flex flex-col gap-3 rounded-app-sm border border-(--primer-rule) bg-(--primer-page) p-5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
+            <span aria-hidden="true" class:list={['h-2 w-12 rounded-full', item.color]} />
+            <h3 class="text-xl leading-tight font-bold">
+              {'href' in item ? (
+                <a href={item.href} class="after:absolute after:inset-0 focus-visible:outline-none">
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )}
+            </h3>
+            <p class="primer-copy">{item.summary}</p>
+            {details[item.name] && <p class="primer-copy text-sm">{details[item.name]}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Cómo funcionan todos los juegos</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        <li class="primer-copy">
+          Cada pregunta tiene tres opciones y un botón para escucharla otra vez.
+        </li>
+        <li class="primer-copy">
+          Si tu hijo se equivoca, la opción se pone gris y puede intentar de nuevo. No hay vidas.
+        </li>
+        <li class="primer-copy">
+          Acertar al primer intento da una estrella. Las estrellas abren stickers.
+        </li>
+        <li class="primer-copy">
+          Antes de cada juego hay una pantalla para mirar las letras o los números.
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Mi camino</h2>
+      <p class="primer-copy mt-3">
+        Además de elegir un juego, tu hijo puede seguir Mi camino: empieza por las vocales y sigue
+        con los números, las primeras letras y las sílabas. En
+        <a href="/por-edad/" class="text-link">Qué jugar según la edad</a> está el orden completo.
+      </p>
+      <p class="primer-copy mt-3">
+        ¿Prefieres practicar en papel? Hay <a href="/imprimibles/" class="text-link"
+          >fichas gratis para imprimir</a
+        >.
+      </p>
+    </div>
+  </section>
+
+  <InstallCta campaign="juegos" />
+</BaseLayout>

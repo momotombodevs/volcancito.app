@@ -5,7 +5,8 @@ import { sitemap } from '../pages/sitemap.xml';
 import { CLIPS, CLIP_FORMATS, clipFile } from './clips';
 import { faq, legal, parentPoints } from './content';
 import { llmsFullTxt, llmsTxt } from './llms';
-import { absoluteUrl, footerColumns, nav, pages, site } from './site';
+import { ART } from './art';
+import { absoluteUrl, footerColumns, nav, pageAt, pages, site, trailFor } from './site';
 
 const ROOT = process.cwd();
 const PAGE_DIR = join(ROOT, 'src/pages');
@@ -22,6 +23,10 @@ const pageFileFor = (path: string) => {
   const slug = path.replace(/^\/|\/$/g, '');
   return slug === '' ? join(PAGE_DIR, 'index.astro') : join(PAGE_DIR, `${slug}.astro`);
 };
+
+const astroPages = (readdirSync(PAGE_DIR, { recursive: true }) as string[])
+  .filter((file) => file.endsWith('.astro'))
+  .map((file) => file.replaceAll('\\', '/'));
 
 const anchorsOnHome = new Set(
   [...readFileSync(join(PAGE_DIR, 'index.astro'), 'utf8').matchAll(/\bid="([a-z0-9-]+)"/g)].map(
@@ -80,11 +85,33 @@ describe('bug a3d6d02: internal links use trailing-slash URLs', () => {
 
 describe('invariant: one list of public pages', () => {
   it('the page list matches the routable .astro pages, minus 404', () => {
-    const routable = readdirSync(PAGE_DIR)
-      .filter((file) => file.endsWith('.astro') && file !== '404.astro')
+    const routable = astroPages
+      .filter((file) => file !== '404.astro')
       .map((file) => (file === 'index.astro' ? '/' : `/${file.replace('.astro', '')}/`))
       .sort();
     expect([...pages.map((page) => page.path)].sort()).toEqual(routable);
+  });
+
+  it('every page with its own title fits the search snippet limits', () => {
+    for (const page of pages.filter((item) => item.title)) {
+      expect(`${page.title} · ${site.name}`.length, page.path).toBeLessThanOrEqual(60);
+      expect(page.description?.length ?? 0, page.path).toBeGreaterThan(70);
+      expect(page.description?.length ?? 0, page.path).toBeLessThanOrEqual(155);
+    }
+  });
+
+  it('every nested page sits under a parent page with a breadcrumb name', () => {
+    for (const page of pages.filter((item) => item.path.split('/').length > 3)) {
+      const parent = page.path.replace(/[^/]+\/$/, '');
+      expect(pageAt(parent)?.crumb, page.path).toBeTruthy();
+      expect(trailFor(page.path).map((crumb) => crumb.path)).toEqual([parent, page.path]);
+    }
+  });
+
+  it('every social image draws art the app ships', () => {
+    for (const page of pages) {
+      for (const id of page.og?.art ?? []) expect(ART[id], `${page.path} ${id}`).toBeDefined();
+    }
   });
 
   it('llms.txt links every public page', () => {
@@ -102,9 +129,7 @@ describe('bug 6dae313: the parents area is called «Zona de padres»', () => {
     legal.privacy.html,
     ...legal.privacy.summary,
     llmsFullTxt(),
-    ...readdirSync(PAGE_DIR)
-      .filter((file) => file.endsWith('.astro'))
-      .map((file) => readFileSync(join(PAGE_DIR, file), 'utf8')),
+    ...astroPages.map((file) => readFileSync(join(PAGE_DIR, file), 'utf8')),
   ];
 
   it('no visible text says «papás»', () => {

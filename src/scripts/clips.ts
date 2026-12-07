@@ -63,7 +63,7 @@ function initClips() {
   clips.forEach((clip) => observer.observe(clip));
 }
 
-export function initLanding() {
+export function initClipPhones() {
   initPosters();
   initClips();
 }

@@ -1,4 +1,5 @@
 import { faq, helpIntro, helpTopics, legal, modules, parentPoints } from './content';
+import { games, nicaraguaCards, printables } from './learn';
 import { absoluteUrl as link, pages, site } from './site';
 import { availableStores, comingSoonNotice } from './stores';
 
@@ -11,14 +12,18 @@ const summary = (updated: string) => [
   '',
   `Actualizado: ${updated}`,
   '',
-  `${site.studio.name} hace Volcancito en Nicaragua. Los niños practican con vocales, trazos y oraciones. Los juegos que ya están en el teléfono funcionan sin conexión. La app es gratis y no tiene anuncios ni compras.`,
+  `${site.studio.name} hace Volcancito en Nicaragua. Los niños practican con vocales, trazos y oraciones. Para entrar la primera vez hace falta internet; después se juega sin conexión. La app es gratis y no tiene anuncios ni compras.`,
   [...availableStores.map((store) => `[${store.name}](${store.url})`), comingSoonNotice]
     .filter(Boolean)
     .join(' · '),
   '',
   '## Juegos',
   '',
-  ...modules.map((item) => `- ${item.name}`),
+  ...modules.map((item) =>
+    'href' in item
+      ? `- [${item.name}](${link(item.href)}): ${item.summary}`
+      : `- ${item.name}: ${item.summary}`,
+  ),
   '',
   '## Tiempo de juego y perfiles',
   '',
@@ -44,6 +49,28 @@ export const llmsFullTxt = (updated = today()) =>
     '## Preguntas frecuentes',
     '',
     ...faq.flatMap((item) => [`### ${item.q}`, '', item.a, '']),
+    '## Cómo es cada juego',
+    '',
+    ...games.flatMap((game) => [
+      `### ${game.name}`,
+      '',
+      game.lead,
+      '',
+      ...game.round.map((step) => `- ${step}`),
+      '',
+      game.camino,
+      '',
+    ]),
+    '## Palabras de Nicaragua',
+    '',
+    ...nicaraguaCards.map(
+      (card) => `- ${card.name}${card.tag ? ` (${card.tag})` : ''}: ${card.facts.join(' ')}`,
+    ),
+    '',
+    '## Fichas gratis para imprimir (PDF)',
+    '',
+    ...printables.map((item) => `- [${item.name}](${link(item.pdf)}): ${item.lead}`),
+    '',
     '## Ayuda',
     '',
     helpIntro,

@@ -6,15 +6,59 @@ export type LegalDoc = { title: string; updated: string; summary: string[]; html
 export const legal = legalJson as { terms: LegalDoc; privacy: LegalDoc };
 
 export const modules = [
-  { name: 'Vocales', color: 'bg-module-vocales' },
-  { name: 'Abecedario', color: 'bg-module-abecedario' },
-  { name: 'Sílabas', color: 'bg-module-silabas' },
-  { name: 'Números', color: 'bg-module-numeros' },
-  { name: 'Sumas', color: 'bg-module-sumas' },
-  { name: 'Memoria', color: 'bg-module-memoria' },
-  { name: 'Trazar', color: 'bg-module-trazar' },
-  { name: 'Oraciones', color: 'bg-module-oraciones' },
-  { name: 'Nicaragua', color: 'bg-module-nicaragua' },
+  {
+    name: 'Vocales',
+    color: 'bg-module-vocales',
+    href: '/juegos/vocales/',
+    summary: 'Escucha una palabra y toca la vocal con la que empieza.',
+  },
+  {
+    name: 'Abecedario',
+    color: 'bg-module-abecedario',
+    href: '/juegos/abecedario/',
+    summary: 'Las 27 letras, con la ñ: elige la letra inicial o toca el dibujo que escucha.',
+  },
+  {
+    name: 'Sílabas',
+    color: 'bg-module-silabas',
+    href: '/juegos/silabas/',
+    summary: 'Completa la palabra con la sílaba que falta: va de vaca, ma de mano.',
+  },
+  {
+    name: 'Números',
+    color: 'bg-module-numeros',
+    href: '/juegos/numeros/',
+    summary: 'Cuenta los dibujos y toca el número, del 1 al 20.',
+  },
+  {
+    name: 'Sumas',
+    color: 'bg-module-sumas',
+    href: '/juegos/numeros/',
+    summary: 'Suma y resta con dibujos, hasta 10.',
+  },
+  {
+    name: 'Memoria',
+    color: 'bg-module-memoria',
+    summary: 'Voltea tarjetas y encuentra las parejas de vocales, letras o números.',
+  },
+  {
+    name: 'Trazar',
+    color: 'bg-module-trazar',
+    href: '/juegos/trazar/',
+    summary: 'Sigue con el dedo la línea de puntos de cada letra y número.',
+  },
+  {
+    name: 'Oraciones',
+    color: 'bg-module-oraciones',
+    summary: 'Ordena las palabras para armar una oración corta, como «el sol brilla».',
+  },
+  {
+    name: 'Nicaragua',
+    color: 'bg-module-nicaragua',
+    href: '/palabras-de-nicaragua/',
+    summary:
+      'Abre las fichas del guardabarranco, el sacuanjoche o el gallo pinto y escucha dos datos.',
+  },
 ] as const;
 
 export const parentPoints = [
@@ -43,7 +87,7 @@ export const faq = [
   },
   {
     q: '¿Se puede jugar sin internet?',
-    a: 'Sí. Los juegos que ya están en el teléfono funcionan sin conexión.',
+    a: 'Sí. Para entrar la primera vez necesitas internet. Después, tu hijo puede jugar sin conexión.',
   },
   {
     q: '¿Mi hijo necesita su propio correo?',

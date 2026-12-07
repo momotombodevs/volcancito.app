@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallCta from './InstallCta.astro';
+import LinkCards from './LinkCards.astro';
+import { guides } from '../lib/learn';
+import { article } from '../lib/schema';
+import { pageAt } from '../lib/site';
+
+interface Props {
+  path: (typeof guides)[number];
+  published: string;
+  lead: string;
+  related: string[];
+}
+
+const { path, published, lead, related } = Astro.props;
+const page = pageAt(path)!;
+const date = new Intl.DateTimeFormat('es-NI', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(published),
+);
+const slug = path.split('/').at(-2);
+---
+
+<BaseLayout primer schema={[article(path, published)]}>
+  <article class="primer-wrap pt-8 pb-12 sm:pt-10 lg:pb-16">
+    <header class="max-w-3xl">
+      <h1 class="primer-title primer-ruled inline-block">{page.title}</h1>
+      <p class="mt-3 text-sm text-(--primer-muted)">
+        Equipo de Volcancito · <time datetime={published}>{date}</time>
+      </p>
+      <p class="primer-lead mt-5">{lead}</p>
+    </header>
+    <div class="guide mt-10 max-w-3xl">
+      <slot />
+    </div>
+  </article>
+  <LinkCards id="relacionado" title="Para seguir practicando" paths={related} />
+  <InstallCta campaign={`guia-${slug}`} />
+</BaseLayout>
+
+<style>
+  .guide :global(h2) {
+    margin-top: 2.5rem;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .guide :global(h3) {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .guide :global(:is(p, li)) {
+    max-width: 62ch;
+    line-height: 1.6;
+    color: var(--primer-muted);
+  }
+  .guide :global(p) {
+    margin-top: 0.85rem;
+  }
+  .guide :global(:is(ol, ul)) {
+    margin-top: 0.85rem;
+    padding-left: 1.25rem;
+  }
+  .guide :global(ol) {
+    list-style: decimal;
+  }
+  .guide :global(ul) {
+    list-style: disc;
+  }
+  .guide :global(li + li) {
+    margin-top: 0.5rem;
+  }
+  .guide :global(strong) {
+    color: var(--color-ink);
+  }
+  .guide :global(a) {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

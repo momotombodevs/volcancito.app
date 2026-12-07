@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallCta from '../components/InstallCta.astro';
+import PageIntro from '../components/PageIntro.astro';
+import SheetPreview from '../components/SheetPreview.astro';
+import { printables } from '../lib/learn';
+import { printableSheets } from '../lib/printables';
+import { itemList, webPage } from '../lib/schema';
+
+const paths = printables.map((item) => item.path);
+---
+
+<BaseLayout primer schema={[webPage('/imprimibles/', 'CollectionPage'), itemList(paths)]}>
+  <PageIntro
+    title="Fichas para imprimir: vocales, sílabas y trazos"
+    lead="Hojas gratis en PDF para practicar en casa o en clase: las cinco vocales, las sílabas ma me mi mo mu, el trazo de letras y números, y fichas con palabras de Nicaragua. Se descargan sin registrarse y se imprimen en tamaño carta."
+  />
+
+  <section aria-labelledby="fichas" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="fichas" class="sr-only">Las fichas</h2>
+    <ul role="list" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        printables.map((item) => (
+          <li class="relative flex flex-col gap-3 rounded-app-sm border border-(--primer-rule) bg-(--primer-page) p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink">
+            <SheetPreview
+              sheet={printableSheets[item.slug][0]}
+              label={`Primera hoja de ${item.name.toLowerCase()}`}
+              class="rounded-sm border border-(--primer-rule)"
+            />
+            <h3 class="text-lg leading-tight font-bold">
+              <a href={item.path} class="after:absolute after:inset-0 focus-visible:outline-none">
+                {item.name}
+              </a>
+            </h3>
+            <p class="primer-copy text-sm">{printableSheets[item.slug].length} hojas · PDF</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="primer-wrap pb-12 lg:pb-16">
+    <h2 class="text-2xl leading-tight font-bold">Antes de imprimir</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-5">
+      <li class="primer-copy">
+        Las hojas son blanco y negro con poco color, para gastar menos tinta.
+      </li>
+      <li class="primer-copy">
+        Cada hoja lleva un código QR al final. Al escanearlo con el teléfono se abre Volcancito en
+        Google Play.
+      </li>
+      <li class="primer-copy">
+        Puedes imprimirlas para tu clase o tu familia. Para maestras y maestros hay ideas en
+        <a href="/para-maestros/" class="text-link">Volcancito en preescolar y primer grado</a>.
+      </li>
+    </ul>
+  </section>
+
+  <InstallCta campaign="imprimibles" />
+</BaseLayout>

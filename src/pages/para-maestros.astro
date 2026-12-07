@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallCta from '../components/InstallCta.astro';
+import LinkCards from '../components/LinkCards.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { printables } from '../lib/learn';
+import { webPage } from '../lib/schema';
+import { site } from '../lib/site';
+
+const skills = [
+  {
+    skill: 'Vocales y sonido inicial',
+    games: 'Vocales, Abecedario («Escucha y toca»)',
+    paper: 'Vocales para imprimir',
+  },
+  { skill: 'Sílabas directas', games: 'Sílabas', paper: 'Fichas de sílabas' },
+  { skill: 'Trazo y preescritura', games: 'Trazar', paper: 'Hojas de trazo' },
+  { skill: 'Conteo del 1 al 20', games: 'Números, Memoria', paper: 'Hojas de trazo (números)' },
+  { skill: 'Sumas y restas hasta 10', games: 'Sumas, restas en Mi camino', paper: '—' },
+  { skill: 'Lectura de oraciones', games: 'Oraciones', paper: '—' },
+  {
+    skill: 'Vocabulario y cultura de Nicaragua',
+    games: 'Mi Nicaragua',
+    paper: 'Fichas de palabras de Nicaragua',
+  },
+];
+---
+
+<BaseLayout primer schema={[webPage('/para-maestros/')]}>
+  <PageIntro
+    title="Volcancito en preescolar y primer grado"
+    lead="Volcancito es una app gratis para practicar vocales, sílabas, trazos y números, con palabras de Nicaragua. Está pensada para jugar en casa, pero maestras y maestros de Educación Inicial y primer grado pueden usarla como refuerzo, junto con las fichas para imprimir de esta página."
+  />
+
+  <section aria-labelledby="por-habilidad" class="primer-wrap pb-12 lg:pb-16">
+    <h2 id="por-habilidad" class="text-2xl leading-tight font-bold">
+      Qué practicar con cada juego
+    </h2>
+    <div class="mt-5 overflow-x-auto rounded-app-sm border border-(--primer-rule) bg-white">
+      <table class="w-full min-w-140 text-left text-sm sm:text-base">
+        <thead class="bg-(--primer-page)">
+          <tr>
+            <th scope="col" class="px-4 py-3">Habilidad</th>
+            <th scope="col" class="px-4 py-3">En la app</th>
+            <th scope="col" class="px-4 py-3">En papel</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-(--primer-rule)">
+          {
+            skills.map((row) => (
+              <tr>
+                <th scope="row" class="px-4 py-3 font-bold">
+                  {row.skill}
+                </th>
+                <td class="px-4 py-3 text-(--primer-muted)">{row.games}</td>
+                <td class="px-4 py-3 text-(--primer-muted)">{row.paper}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="primer-wrap grid gap-10 pb-12 lg:grid-cols-2 lg:gap-14 lg:pb-16">
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Ideas para la clase</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        <li class="primer-copy">
+          Trabaja la vocal o la sílaba de la semana en papel y recomienda a las familias el mismo
+          juego en casa.
+        </li>
+        <li class="primer-copy">
+          Proyecta o muestra una ronda a todo el grupo y que la clase diga la respuesta en voz alta
+          antes de tocarla.
+        </li>
+        <li class="primer-copy">
+          Usa las fichas de Nicaragua para que cada niño presente un animal, una comida o una
+          tradición.
+        </li>
+        <li class="primer-copy">
+          Cada hoja impresa lleva un código QR a Google Play, así las familias encuentran la app sin
+          buscarla.
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-2xl leading-tight font-bold">Lo que conviene saber</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5">
+        <li class="primer-copy">
+          Una persona adulta inicia sesión con Apple o Google y crea un perfil para cada niño. La
+          app no pide correo a los niños.
+        </li>
+        <li class="primer-copy">
+          Para entrar la primera vez hace falta internet. Después se juega sin conexión.
+        </li>
+        <li class="primer-copy">No tiene anuncios ni compras dentro de la app.</li>
+        <li class="primer-copy">
+          Volcancito no es material oficial del MINED. Es un refuerzo para la casa y la clase.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="primer-wrap pb-12 lg:pb-16">
+    <div class="rounded-app-sm border border-(--primer-rule) bg-(--primer-page) p-5 sm:p-6">
+      <h2 class="text-xl leading-tight font-bold">¿Eres de una escuela o un preescolar?</h2>
+      <p class="primer-copy mt-2">
+        Escríbenos si quieres usar Volcancito con tu grupo o si tienes ideas para mejorarlo.
+        Respondemos desde el equipo de {site.studio.name}.
+      </p>
+      <a
+        href={`mailto:${site.supportEmail}?subject=Volcancito%20en%20mi%20escuela`}
+        class="mt-2 inline-flex min-h-11 items-center text-link"
+      >
+        {site.supportEmail}
+      </a>
+    </div>
+  </section>
+
+  <LinkCards
+    id="fichas-clase"
+    title="Fichas para la clase"
+    paths={printables.map((item) => item.path)}
+  />
+  <InstallCta campaign="para-maestros" />
+</BaseLayout>

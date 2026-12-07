@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstallCta from '../components/InstallCta.astro';
+import LinkCards from '../components/LinkCards.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { guides } from '../lib/learn';
+import { itemList, webPage } from '../lib/schema';
+---
+
+<BaseLayout primer schema={[webPage('/guias/', 'CollectionPage'), itemList([...guides])]}>
+  <PageIntro
+    title="Guías para enseñar a leer y contar en casa"
+    lead="Guías cortas para madres, padres, abuelas y maestros que quieren acompañar a un niño en sus primeras letras y números. Cada una propone pasos sencillos con cosas que ya tienes en casa y, si quieres, un juego de Volcancito para seguir practicando."
+  />
+  <LinkCards id="las-guias" title="Las guías" paths={[...guides]} />
+  <InstallCta campaign="guias" />
+</BaseLayout>

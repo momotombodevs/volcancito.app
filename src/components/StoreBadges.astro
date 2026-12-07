@@ -6,9 +6,10 @@ import { availableStores, comingSoonNotice, installUrl, type StoreId } from '../
 
 interface Props {
   campaign: string;
+  eager?: boolean;
 }
 
-const { campaign } = Astro.props;
+const { campaign, eager = true } = Astro.props;
 
 const badges: Partial<Record<StoreId, { image: ImageMetadata; alt: string }>> = {
   googlePlay: { image: googlePlayBadge, alt: 'Descargar en Google Play' },
@@ -34,7 +35,7 @@ const links = availableStores.map((store) => {
                 height={56}
                 densities={[1, 2]}
                 class="h-12 w-auto lg:h-14"
-                loading="eager"
+                loading={eager ? 'eager' : 'lazy'}
               />
             </a>
           </li>
