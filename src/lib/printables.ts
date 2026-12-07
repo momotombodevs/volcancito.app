@@ -191,7 +191,7 @@ type Card = { name: string; art: string; tag?: string; facts: string[] };
 function nicaraguaSheet(cards: Card[], page: number, total: number): Sheet {
   const ops: Op[] = [
     ...header(
-      'Palabras de Nicaragua',
+      'Fichas de Nicaragua',
       `Recorta las fichas y léanlas juntos. Hoja ${page} de ${total}.`,
       false,
     ),

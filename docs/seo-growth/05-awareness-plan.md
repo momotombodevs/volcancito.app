@@ -74,7 +74,7 @@ Dates count from **L**, the day the App Store release goes live.
 
 ## Schools and teachers
 
-**Offer: a free classroom kit.** The four printables planned in `01-baseline.md` (vocales; sílabas ma, me, mi, mo, mu; trazo de letras y números; fichas de palabras de Nicaragua), plus a letter-size poster with a Play QR code for families. No sign-up, no student data, no cost.
+**Offer: a free classroom kit.** The four printables planned in `01-baseline.md` (vocales; sílabas ma, me, mi, mo, mu; trazo de letras y números; fichas de Nicaragua), plus a letter-size poster with a Play QR code for families. No sign-up, no student data, no cost.
 
 - **Start with private preschools and schools where you or someone you know has a relationship** [I]. A teacher who trusts the sender is the multiplier: one teacher reaches a whole class of families.
 - **Teachers decide.** The kit is useful without the app; the poster is optional. Never ask a teacher to require the app.
@@ -221,7 +221,7 @@ Both are cookieless options that count adult visits to the website only. Never a
 
 1. **Fix the Play listing and ask parents for ratings.** Highest impact for the least work: every other channel lands on this page, and the baseline shows the listing lacks the words parents search [O]. Mechanism: search relevance and conversion. Indicators: search-term acquisitions and conversion rate after 4 weeks; rating count once the review prompt ships. Cost: a few hours in Play Console plus a small app change.
 2. **Teachers as multipliers, in January.** The free classroom kit (printables and QR poster) to schools where you have a relationship, before classes start. One teacher reaches a class of families, and printables are a high-demand need no app owns [O, baseline finding 3]. Indicator: installs with `utm_source=escuela` and `afiche`. Stop printing if a round brings no attributable installs within 6 weeks.
-3. **Parent groups and WhatsApp, five cities first.** Managua, León, Granada, Masaya and Estelí, with video 2 (sílabas) and video 5 (palabras de Nicaragua). Indicator: installs with `utm_source=facebook` and `whatsapp` per city tag. Expand to the other six cities only where admins say yes and the first cities show installs.
+3. **Parent groups and WhatsApp, five cities first.** Managua, León, Granada, Masaya and Estelí, with video 2 (sílabas) and video 5 (Mi Nicaragua). Indicator: installs with `utm_source=facebook` and `whatsapp` per city tag. Expand to the other six cities only where admins say yes and the first cities show installs.
 
 In reserve: the vowel song on YouTube (`04-content-calendar.md`), which fixes the brand search on YouTube over months rather than weeks.
 
@@ -232,7 +232,7 @@ Copy for parents uses "tú" and "tu hijo"; the school email uses "usted" because
 ### WhatsApp 1: your contacts
 
 ```text
-Hola, ¿cómo estás? Te cuento que hicimos Volcancito, una app gratis para que niñas y niños de 3 a 8 años aprendan a leer y contar jugando. Tiene vocales, sílabas, números, sumas y trazos, con palabras de Nicaragua como guardabarranco y gallo pinto. No tiene anuncios ni compras, y una voz en español le lee cada instrucción.
+Hola, ¿cómo estás? Te cuento que hicimos Volcancito, una app gratis para que niñas y niños de 3 a 8 años aprendan a leer y contar jugando. Tiene vocales, sílabas, números, sumas y trazos, y fichas de Nicaragua como el guardabarranco y el gallo pinto. No tiene anuncios ni compras, y una voz en español le lee cada instrucción.
 
 Por ahora es para Android: [ENLACE]
 Para iPhone viene pronto.
@@ -255,7 +255,7 @@ Send the last line only once `/imprimibles/` is live.
 ### WhatsApp 3: short card to forward
 
 ```text
-Volcancito: tu hijo aprende vocales, sílabas y números jugando, con palabras de Nicaragua. Gratis y sin anuncios. Descárgala en Google Play: [ENLACE]
+Volcancito: tu hijo aprende vocales, sílabas y números jugando. Gratis y sin anuncios. Descárgala en Google Play: [ENLACE]
 ```
 
 iPhone variant for Wave 2: `Volcancito ya está en iPhone y iPad. Gratis y sin anuncios: volcancito.app`
@@ -298,10 +298,10 @@ Asunto: Kit gratis de lectura para preescolar: hojas para imprimir y afiche
 
 Estimada directora o estimado director [nombre]:
 
-Le escribo de parte de Momotombo Devs. Hicimos Volcancito, una app gratis para que niñas y niños de 3 a 8 años practiquen en casa vocales, sílabas, números y trazos, con palabras de Nicaragua.
+Le escribo de parte de Momotombo Devs. Hicimos Volcancito, una app gratis para que niñas y niños de 3 a 8 años practiquen en casa vocales, sílabas, números y trazos.
 
 Queremos ofrecer a su escuela un kit gratis para el aula:
-• Hojas para imprimir: vocales; sílabas ma, me, mi, mo, mu; trazo de letras y números; y fichas de palabras de Nicaragua.
+• Hojas para imprimir: vocales; sílabas ma, me, mi, mo, mu; trazo de letras y números; y fichas de Nicaragua.
 • Un afiche con código QR para que las familias descarguen la app, solo si ustedes lo consideran útil.
 
 No pedimos datos de estudiantes ni de familias, y no tiene ningún costo. La app no tiene anuncios ni compras, y la cuenta la crea un adulto.
@@ -319,7 +319,7 @@ volcancito.app
 ```text
 Aprende a leer y contar jugando
 
-Vocales, sílabas, números y trazos con palabras de Nicaragua.
+Vocales, sílabas, números y trazos.
 
 • Gratis, sin anuncios y sin compras
 • Para niñas y niños de 3 a 8 años
@@ -341,5 +341,5 @@ Place it at adult eye level, not at a child's height.
 ### Creator message (optional)
 
 ```text
-Hola, [nombre]. Me gustan tus videos sobre [tema concreto que viste]. Soy [tu nombre], de Momotombo Devs. Hicimos Volcancito, una app gratis y sin anuncios para que niñas y niños de 3 a 8 años aprendan a leer y contar con palabras de Nicaragua. Si te parece útil para las familias que te siguen, pruébala, y solo si te gusta, compártela con tus propias palabras. Te paso una hoja con los datos de la app. Te pido una sola cosa: que no aparezcan niñas ni niños reconocibles, solo la pantalla y las manos de un adulto.
+Hola, [nombre]. Me gustan tus videos sobre [tema concreto que viste]. Soy [tu nombre], de Momotombo Devs. Hicimos Volcancito, una app gratis y sin anuncios para que niñas y niños de 3 a 8 años aprendan a leer y contar. Si te parece útil para las familias que te siguen, pruébala, y solo si te gusta, compártela con tus propias palabras. Te paso una hoja con los datos de la app. Te pido una sola cosa: que no aparezcan niñas ni niños reconocibles, solo la pantalla y las manos de un adulto.
 ```
