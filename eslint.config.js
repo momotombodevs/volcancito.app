@@ -9,11 +9,10 @@ export default tseslint.config(
     ignores: [
       'dist/',
       '.claude/',
+      '.remember/',
       '.astro/',
       'node_modules/',
       'coverage/',
-      'playwright-report/',
-      'test-results/',
       'public/',
       'src/generated/',
     ],

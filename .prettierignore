@@ -2,9 +2,8 @@ dist
 .astro
 node_modules
 coverage
-playwright-report
-test-results
 pnpm-lock.yaml
 src/generated
 public
 .claude
+.remember
