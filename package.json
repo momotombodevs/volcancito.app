@@ -21,7 +21,6 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
     "verify": "pnpm run lint && pnpm run format:check && pnpm run check && pnpm run test && pnpm run build",
     "prepare": "husky"
   },
@@ -32,7 +31,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.49.1",
     "@tailwindcss/vite": "^4.1.0",
     "@types/node": "^24.13.2",
     "eslint": "^10.0.0",
