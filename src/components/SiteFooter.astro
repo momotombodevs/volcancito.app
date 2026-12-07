@@ -1,6 +1,7 @@
 ---
 import MomotomboMark from './MomotomboMark.astro';
 import { footerColumns, site } from '../lib/site';
+import { storeTrademarks } from '../lib/stores';
 
 const wordmarkBlocks = [
   { letter: 'V', background: 'bg-module-vocales', height: 'h-full' },
@@ -65,4 +66,5 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <p class="mt-12 text-note">© {year} {site.studio.name}</p>
+  {storeTrademarks.map((line) => <p class="mt-2 text-note opacity-80">{line}</p>)}
 </footer>

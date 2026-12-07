@@ -31,34 +31,6 @@ export const site = {
   },
 } as const;
 
-export type StoreId = 'appStore' | 'googlePlay';
-
-const stores: Record<
-  StoreId,
-  { name: string; devices: string[]; url: string | null; live: boolean }
-> = {
-  appStore: { name: 'App Store', devices: ['iPhone', 'iPad'], url: null, live: false },
-  googlePlay: {
-    name: 'Google Play',
-    devices: ['Android'],
-    url: 'https://play.google.com/store/apps/details?id=dev.momotombo.app.volcancito',
-    live: true,
-  },
-};
-
-export const availableStores = (Object.keys(stores) as StoreId[]).flatMap((id) => {
-  const { live, name, url } = stores[id];
-  return live && url ? [{ id, name, url }] : [];
-});
-
-const upcomingDevices = Object.values(stores).flatMap(({ devices, live, url }) =>
-  live && url ? [] : devices,
-);
-
-export const comingSoonNotice = upcomingDevices.length
-  ? `Próximamente para ${new Intl.ListFormat('es').format(upcomingDevices)}.`
-  : null;
-
 export const nav = [
   { href: '/#palabras', label: 'Palabras de Nicaragua' },
   { href: '/#papas', label: 'Para familias' },

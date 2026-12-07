@@ -8,7 +8,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { ComponentProps } from 'astro/types';
 import { faq, modules, parentPoints } from '../lib/content';
 import { screens } from '../lib/screens';
-import { absoluteUrl, availableStores, site } from '../lib/site';
+import { appSchema } from '../lib/schema';
+import { availableStores } from '../lib/stores';
 
 type Lesson = {
   id: string;
@@ -57,28 +58,6 @@ const primerTiles = [
   { art: 'gueguense', name: 'Güegüense', color: 'bg-coral/15' },
 ] as const;
 
-const appSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'MobileApplication',
-  '@id': `${site.url}/#app`,
-  name: site.name,
-  url: site.url,
-  description: site.description,
-  applicationCategory: 'EducationalApplication',
-  operatingSystem: 'iOS, iPadOS, Android',
-  inLanguage: 'es',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  audience: { '@type': 'PeopleAudience', suggestedMinAge: 3, suggestedMaxAge: 8 },
-  educationalUse: 'Aprender a leer, escribir y contar',
-  teaches: modules.map((item) => item.name),
-  countryOfOrigin: { '@type': 'Country', name: 'Nicaragua' },
-  author: { '@id': `${site.studio.url}/#organization` },
-  publisher: { '@id': `${site.studio.url}/#organization` },
-  image: absoluteUrl('/og.png'),
-  ...(availableStores.length > 0 && { downloadUrl: availableStores.map((store) => store.url) }),
-};
-
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -90,7 +69,7 @@ const faqSchema = {
 };
 ---
 
-<BaseLayout primer schema={[appSchema, faqSchema]}>
+<BaseLayout primer schema={[appSchema(), faqSchema]}>
   <section
     aria-labelledby="titulo"
     class="primer-wrap grid items-center gap-[clamp(1.75rem,4vw,4rem)] pt-[clamp(1.75rem,6vw,5.5rem)] pb-[clamp(2rem,4vw,4rem)] md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.14fr)]"
@@ -107,7 +86,7 @@ const faqSchema = {
         anuncios ni compras dentro de la app.
       </p>
       <div class="mt-5 sm:mt-6">
-        <StoreBadges />
+        <StoreBadges campaign="home-hero" />
       </div>
     </div>
     <div
@@ -332,7 +311,7 @@ const faqSchema = {
       ¿Jugamos?
     </h2>
     <div class="mt-6 flex flex-col items-center gap-3 sm:mt-7">
-      <StoreBadges />
+      <StoreBadges campaign="home-cierre" />
       {
         availableStores.length === 0 && (
           <a href="#ronda-de-vocales" class="inline-flex min-h-11 items-center text-link">

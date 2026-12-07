@@ -1,4 +1,5 @@
 import legalJson from '../content/legal.json';
+import { devicesAnswer } from './stores';
 
 export type LegalDoc = { title: string; updated: string; summary: string[]; html: string };
 
@@ -54,7 +55,7 @@ export const faq = [
   },
   {
     q: '¿En qué teléfonos y tabletas funciona?',
-    a: 'Volcancito está diseñada para iPhone, iPad y teléfonos Android.',
+    a: devicesAnswer,
   },
 ] as const;
 
