@@ -1,7 +1,7 @@
 import artJson from '../generated/art.json';
 import paletteJson from '../generated/palette.json';
 
-export type ArtShape =
+type ArtShape =
   | { kind: 'circle'; cx: number; cy: number; r: number; fill: string; stroke: number }
   | { kind: 'oval'; cx: number; cy: number; rx: number; ry: number; fill: string; stroke: number }
   | {

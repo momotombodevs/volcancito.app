@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import type { ComponentProps } from 'astro/types';
 import { faq, modules, parentPoints } from '../lib/content';
 import { screens } from '../lib/screens';
-import { availableStores, site } from '../lib/site';
+import { absoluteUrl, availableStores, site } from '../lib/site';
 
 type Lesson = {
   id: string;
@@ -75,7 +75,7 @@ const appSchema = {
   countryOfOrigin: { '@type': 'Country', name: 'Nicaragua' },
   author: { '@id': `${site.studio.url}/#organization` },
   publisher: { '@id': `${site.studio.url}/#organization` },
-  image: new URL('/og.png', site.url).toString(),
+  image: absoluteUrl('/og.png'),
   ...(availableStores.length > 0 && { downloadUrl: availableStores.map((store) => store.url) }),
 };
 
