@@ -5,11 +5,7 @@ export const site = {
   description:
     'App gratis para niñas y niños de 3 a 8 años. Juegos de vocales, sílabas, números y trazos, con dibujos y voz. Sin anuncios ni compras dentro de la app.',
   supportEmail: 'soporte@momotombo.dev',
-  productHunt: {
-    url: 'https://www.producthunt.com/products/volcancito',
-    badge:
-      'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=volcancito&theme=light',
-  },
+  productHuntUrl: 'https://www.producthunt.com/products/volcancito',
   studio: {
     name: 'Momotombo Devs',
     url: 'https://momotombo.dev',
