@@ -1,6 +1,6 @@
 import content from '../generated/content.json';
 import { ART } from './art';
-import { availableStores, installUrl } from './stores';
+import { appLink } from './stores';
 
 export const PAGE = { width: 612, height: 792, margin: 40 } as const;
 export const INK = '#182D45';
@@ -53,12 +53,10 @@ export function wrap(text: string, maxChars: number) {
   return lines;
 }
 
-const playListing = availableStores.find((store) => store.id === 'googlePlay');
-
 function footer(slug: string): Op[] {
   const { width, height, margin } = PAGE;
   const top = height - margin - 64;
-  const ops: Op[] = [
+  return [
     { kind: 'rule', x: margin, y: top - 12, width: width - margin * 2 },
     { kind: 'text', x: margin, y: top + 26, size: 13, text: FOOTER_TEXT, font: 'bold' },
     {
@@ -70,17 +68,14 @@ function footer(slug: string): Op[] {
       font: 'body',
       color: MUTED,
     },
-  ];
-  if (playListing) {
-    ops.push({
+    {
       kind: 'qr',
       x: width - margin - 64,
       y: top,
       size: 64,
-      url: installUrl(playListing, `imprimible-${slug}`),
-    });
-  }
-  return ops;
+      url: appLink(`imprimible-${slug}`),
+    },
+  ];
 }
 
 function header(title: string, hint: string, withName = true): Op[] {
@@ -117,14 +112,17 @@ function traceRow(glyph: string, y: number, size: number, copies: number): Op[] 
   return ops;
 }
 
-function vowelSheet(vowel: string): Sheet {
-  const words = (content.vowels as Record<string, { word: string; art: string }[]>)[vowel] ?? [];
+type Words = Record<string, { word: string; art: string }[]>;
+
+function letterSheet(
+  title: string,
+  letter: string,
+  words: Words[string],
+  slug: PrintableSlug,
+): Sheet {
   const ops: Op[] = [
-    ...header(
-      `La vocal ${vowel}`,
-      'Repasa la letra con el dedo. Después, con un lápiz, sigue los puntos.',
-    ),
-    { kind: 'trace', glyph: vowel, x: PAGE.margin - 10, y: 104, size: 190, dashed: false },
+    ...header(title, 'Repasa la letra con el dedo. Después, con un lápiz, sigue los puntos.'),
+    { kind: 'trace', glyph: letter, x: PAGE.margin - 10, y: 104, size: 190, dashed: false },
   ];
   words.forEach((item, index) => {
     const x = 230 + index * 118;
@@ -142,8 +140,8 @@ function vowelSheet(vowel: string): Sheet {
       },
     );
   });
-  for (let row = 0; row < 4; row++) ops.push(...traceRow(vowel, 300 + row * 92, 90, 6));
-  return [...ops, ...footer('vocales')];
+  for (let row = 0; row < 4; row++) ops.push(...traceRow(letter, 300 + row * 92, 90, 6));
+  return [...ops, ...footer(slug)];
 }
 
 function syllableSheet(consonant: string): Sheet {
@@ -251,16 +249,172 @@ const chunks = <T>(items: T[], size: number) =>
     items.slice(index * size, index * size + size),
   );
 
-export type PrintableSlug = 'vocales' | 'silabas' | 'trazos' | 'palabras-de-nicaragua';
+const sentenceCase = (words: string[]) => {
+  const sentence = words.join(' ');
+  return `${sentence.charAt(0).toUpperCase()}${sentence.slice(1)}.`;
+};
+
+type Sentence = { words: string[]; art: string };
+
+function sentenceSheet(items: Sentence[]): Sheet {
+  const { margin, width } = PAGE;
+  const ops: Op[] = [
+    ...header('Lee y escribe', 'Lee la oración en voz alta. Después, cópiala en la línea.'),
+  ];
+  items.forEach((sentence, index) => {
+    const y = 112 + index * 141;
+    ops.push(
+      { kind: 'card', x: margin, y, width: width - margin * 2, height: 132 },
+      { kind: 'art', id: sentence.art, x: margin + 14, y: y + 16, size: 100 },
+    );
+    wrap(sentenceCase(sentence.words), 26).forEach((text, line) =>
+      ops.push({
+        kind: 'text',
+        x: margin + 134,
+        y: y + 42 + line * 30,
+        size: 26,
+        text,
+        font: 'school',
+      }),
+    );
+    ops.push({ kind: 'rule', x: margin + 134, y: y + 112, width: width - margin * 2 - 154 });
+  });
+  return [...ops, ...footer('oraciones')];
+}
+
+type Exercise = { a: number; sign: '+' | '-'; b: number };
+
+const COUNTERS = [
+  'mango',
+  'limon',
+  'pera',
+  'estrella',
+  'globo',
+  'pato',
+  'flor',
+  'uva',
+  'sol',
+  'luna',
+];
+
+function mathSheet(title: string, hint: string, exercises: Exercise[]): Sheet {
+  const { margin, width } = PAGE;
+  const ops: Op[] = [...header(title, hint)];
+  exercises.forEach(({ a, sign, b }, index) => {
+    const y = 112 + index * 110;
+    const art = COUNTERS[(a * 3 + b + index) % COUNTERS.length]!;
+    const step = 44;
+    const counters = (count: number, from: number) => {
+      for (let item = 0; item < count; item++)
+        ops.push({ kind: 'art', id: art, x: from + item * step, y: y + 6, size: 42 });
+      return from + count * step;
+    };
+    ops.push({ kind: 'card', x: margin, y, width: width - margin * 2, height: 100 });
+    const end = counters(a, margin + 16);
+    if (sign === '+') {
+      ops.push({ kind: 'text', x: end + 6, y: y + 38, size: 30, text: '+', font: 'school' });
+      counters(b, end + 36);
+    }
+    ops.push({
+      kind: 'text',
+      x: margin + 16,
+      y: y + 84,
+      size: 26,
+      text: `${a} ${sign} ${b} = ___`,
+      font: 'school',
+    });
+  });
+  return [...ops, ...footer('sumas-y-restas')];
+}
+
+const sums = (pairs: [number, number][]): Exercise[] =>
+  pairs.map(([a, b]) => ({ a, sign: '+', b }));
+const subtractions = (pairs: [number, number][]): Exercise[] =>
+  pairs.map(([a, b]) => ({ a, sign: '-', b }));
+
+const SUM_HINT = 'Cuenta los dibujos y escribe cuántos son en total.';
+const SUBTRACTION_HINT = 'Tacha con una raya los que se van y cuenta los que quedan.';
+
+export type PrintableSlug =
+  | 'vocales'
+  | 'abecedario'
+  | 'silabas'
+  | 'trazos'
+  | 'oraciones'
+  | 'sumas-y-restas'
+  | 'palabras-de-nicaragua';
 
 export const printableSheets: Record<PrintableSlug, Sheet[]> = {
-  vocales: ['a', 'e', 'i', 'o', 'u'].map(vowelSheet),
-  silabas: ['m', 'p', 's', 'l', 't'].map(syllableSheet),
+  vocales: ['a', 'e', 'i', 'o', 'u'].map((vowel) =>
+    letterSheet(`La vocal ${vowel}`, vowel, (content.vowels as Words)[vowel] ?? [], 'vocales'),
+  ),
+  abecedario: Object.entries(content.alphabet as Words).map(([letter, words]) =>
+    letterSheet(`La letra ${letter}`, letter, words, 'abecedario'),
+  ),
+  silabas: (content.syllables.consonants as string[]).map(syllableSheet),
   trazos: [
     tracingSheet('Traza los números', ['1', '2', '3', '4', '5']),
     tracingSheet('Traza los números', ['6', '7', '8', '9']),
     tracingSheet('Traza las letras', ['m', 'p', 's', 'l', 't']),
     tracingSheet('Traza las letras', ['n', 'd', 'b', 'c', 'f']),
+  ],
+  oraciones: chunks(content.sentences as Sentence[], 4).map(sentenceSheet),
+  'sumas-y-restas': [
+    mathSheet(
+      'Sumas',
+      SUM_HINT,
+      sums([
+        [1, 1],
+        [2, 1],
+        [2, 2],
+        [3, 1],
+        [3, 2],
+      ]),
+    ),
+    mathSheet(
+      'Sumas',
+      SUM_HINT,
+      sums([
+        [4, 1],
+        [3, 3],
+        [4, 2],
+        [5, 2],
+        [4, 4],
+      ]),
+    ),
+    mathSheet(
+      'Sumas',
+      SUM_HINT,
+      sums([
+        [5, 3],
+        [3, 4],
+        [2, 5],
+        [5, 4],
+        [5, 5],
+      ]),
+    ),
+    mathSheet(
+      'Restas',
+      SUBTRACTION_HINT,
+      subtractions([
+        [3, 1],
+        [4, 2],
+        [5, 1],
+        [5, 3],
+        [6, 2],
+      ]),
+    ),
+    mathSheet(
+      'Restas',
+      SUBTRACTION_HINT,
+      subtractions([
+        [7, 3],
+        [8, 4],
+        [6, 5],
+        [9, 2],
+        [10, 4],
+      ]),
+    ),
   ],
   'palabras-de-nicaragua': chunks(nicaraguaCards, 4).map((cards, index, all) =>
     nicaraguaSheet(cards, index + 1, all.length),
