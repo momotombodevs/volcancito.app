@@ -55,7 +55,16 @@ const year = new Date().getFullYear();
     </nav>
     <div class="flex flex-col gap-3 lg:col-span-4">
       <a href={`mailto:${site.supportEmail}`} class="text-link">{site.supportEmail}</a>
-      <a href={site.productHuntUrl} rel="noopener" class="text-link">Volcancito en Product Hunt</a>
+      <a href={site.productHunt.url} rel="noopener" class="block w-fit">
+        <img
+          src={site.productHunt.badge}
+          alt="Volcancito en Product Hunt"
+          width="250"
+          height="54"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
       <a href={site.studio.url} class="flex flex-wrap items-center gap-x-2 gap-y-1 font-medium">
         Hecho en Nicaragua por
         <span class="inline-flex items-center gap-2 font-semibold">
