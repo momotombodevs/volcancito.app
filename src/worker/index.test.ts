@@ -25,3 +25,32 @@ it.each([
   expect(response.headers.get('Content-Type')).toBe('text/html; charset=utf-8');
   expect(await response.text()).toBe(method === 'HEAD' ? '' : errorPage);
 });
+
+describe('/app, the link printed on QR codes', () => {
+  const assets = { fetch: () => Promise.reject(new Error('/app never reaches the assets')) };
+  const open = (path: string, userAgent: string) =>
+    worker.fetch(
+      new Request(new URL(path, 'https://volcancito.app'), {
+        headers: { 'User-Agent': userAgent },
+      }),
+      { ASSETS: assets },
+    );
+
+  it('sends an iPhone to the App Store without caching the answer', async () => {
+    const response = await open(
+      '/app?c=imprimible-vocales',
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1)',
+    );
+    expect(response.status).toBe(302);
+    expect(response.headers.get('Location')).toBe(
+      'https://apps.apple.com/app/volcancito/id6839492952',
+    );
+    expect(response.headers.get('Cache-Control')).toBe('no-store');
+  });
+
+  it('sends an Android phone to Play with the sheet as campaign', async () => {
+    const response = await open('/app/?c=imprimible-silabas', 'Mozilla/5.0 (Linux; Android 14)');
+    const referrer = new URL(response.headers.get('Location')!).searchParams.get('referrer');
+    expect(new URLSearchParams(referrer!).get('utm_campaign')).toBe('imprimible-silabas');
+  });
+});

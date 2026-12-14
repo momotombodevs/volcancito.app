@@ -2,8 +2,10 @@ import { appSchema } from './schema';
 import {
   availableStores,
   comingSoonNotice,
+  appLink,
   describeAvailability,
   installUrl,
+  storeFor,
   stores,
 } from './stores';
 
@@ -86,5 +88,39 @@ describe('before any store is live', () => {
     expect(none.live).toEqual([]);
     expect(none.operatingSystem).toBeNull();
     expect(none.devicesAnswer).toBe('Próximamente para Android, iPhone e iPad.');
+  });
+});
+
+describe('the /app link printed on QR codes', () => {
+  const ANDROID =
+    'Mozilla/5.0 (Linux; Android 14; SM-A146M) AppleWebKit/537.36 Chrome/131.0 Mobile';
+  const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15';
+  const IPAD = 'Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15';
+  const DESKTOP = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0';
+
+  it('carries the campaign in a short volcancito.app URL', () => {
+    expect(appLink('imprimible-vocales')).toBe('https://volcancito.app/app?c=imprimible-vocales');
+  });
+
+  it('sends Android phones to Play with the campaign as referrer', () => {
+    const link = new URL(storeFor(ANDROID, 'imprimible-vocales'));
+    expect(link.origin + link.pathname).toBe('https://play.google.com/store/apps/details');
+    expect(new URLSearchParams(link.searchParams.get('referrer')!).get('utm_campaign')).toBe(
+      'imprimible-vocales',
+    );
+  });
+
+  it.each([IPHONE, IPAD])('sends Apple devices to the App Store', (userAgent) => {
+    expect(storeFor(userAgent, 'imprimible-vocales')).toBe(APP_STORE);
+  });
+
+  it('sends computers and unknown devices to the home page, which shows both badges', () => {
+    expect(storeFor(DESKTOP, 'imprimible-vocales')).toBe('https://volcancito.app/#descargar');
+    expect(storeFor(null, 'imprimible-vocales')).toBe('https://volcancito.app/#descargar');
+  });
+
+  it('keeps only a safe campaign name', () => {
+    const link = new URL(storeFor(ANDROID, '<script>alert(1)</script>'));
+    expect(new URLSearchParams(link.searchParams.get('referrer')!).get('utm_campaign')).toBe('qr');
   });
 });

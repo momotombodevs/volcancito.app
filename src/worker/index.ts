@@ -1,5 +1,6 @@
 import { cacheControlFor } from './cache';
 import { canonicalRedirect } from './redirect';
+import { storeFor } from '../lib/stores';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -12,6 +13,14 @@ export default {
     const url = new URL(request.url);
     const location = canonicalRedirect(url);
     if (location) return Response.redirect(location, 301);
+
+    if (url.pathname === '/app' || url.pathname === '/app/') {
+      const store = storeFor(request.headers.get('User-Agent'), url.searchParams.get('c') ?? 'qr');
+      return new Response(null, {
+        status: 302,
+        headers: { Location: store, 'Cache-Control': 'no-store' },
+      });
+    }
 
     if (
       notFoundPaths.has(url.pathname) &&
