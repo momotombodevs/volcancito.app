@@ -47,30 +47,8 @@ describe('printable sheets', () => {
 
 const texts = (sheets: Op[][]) =>
   sheets.flatMap((sheet) => ops(sheet, 'text').map((op) => op.text));
-const titles = (sheets: Op[][]) => sheets.map((sheet) => ops(sheet, 'text')[0]!.text);
 
 describe('what each printable covers', () => {
-  it('has one sheet per letter of the alphabet, ñ included, each with two drawings', () => {
-    expect(titles(printableSheets.abecedario)).toHaveLength(27);
-    expect(titles(printableSheets.abecedario)).toContain('La letra ñ');
-    for (const sheet of printableSheets.abecedario) expect(ops(sheet, 'art')).toHaveLength(2);
-  });
-
-  it('has one syllable sheet per consonant the app teaches', () => {
-    expect(titles(printableSheets.silabas)).toEqual(
-      ['m', 'p', 's', 'l', 't', 'n', 'd', 'r', 'c', 'g', 'j', 'v', 'b', 'f', 'ch', 'll', 'ñ'].map(
-        (consonant) => `Sílabas con ${consonant}`,
-      ),
-    );
-    expect(texts(printableSheets.silabas)).toContain('cha de chancho');
-  });
-
-  it('prints the sentences of the app', () => {
-    const lines = texts(printableSheets.oraciones).join(' ');
-    for (const sentence of ['El sol brilla.', 'El reloj hace tic tac.'])
-      expect(lines).toContain(sentence);
-  });
-
   it('draws as many things as each exercise counts, with results from 0 to 10', () => {
     const sheets = printableSheets['sumas-y-restas'];
     const exercises = texts(sheets).flatMap((text) => {

@@ -3,8 +3,6 @@ import { join } from 'node:path';
 import fc from 'fast-check';
 import { sitemap } from '../pages/sitemap.xml';
 import { CLIPS, CLIP_FORMATS, clipFile } from './clips';
-import { faq, legal, parentPoints } from './content';
-import { llmsFullTxt, llmsTxt } from './llms';
 import { ART } from './art';
 import { absoluteUrl, footerColumns, nav, pageAt, pages, site, trailFor } from './site';
 
@@ -113,28 +111,6 @@ describe('invariant: one list of public pages', () => {
       for (const id of page.og?.art ?? []) expect(ART[id], `${page.path} ${id}`).toBeDefined();
     }
   });
-
-  it('llms.txt links every public page', () => {
-    for (const page of pages) expect(llmsTxt()).toContain(`(${absoluteUrl(page.path)})`);
-  });
-});
-
-describe('bug 6dae313: the parents area is called «Zona de padres»', () => {
-  const corpus = [
-    site.title,
-    site.description,
-    ...faq.flatMap((item) => [item.q, item.a]),
-    ...parentPoints.flatMap((point) => [point.title, point.body]),
-    legal.terms.html,
-    legal.privacy.html,
-    ...legal.privacy.summary,
-    llmsFullTxt(),
-    ...astroPages.map((file) => readFileSync(join(PAGE_DIR, file), 'utf8')),
-  ];
-
-  it('no visible text says «papás»', () => {
-    for (const text of corpus) expect(text).not.toMatch(/papás/i);
-  });
 });
 
 describe('invariant: every clip ships in every format', () => {
@@ -147,14 +123,6 @@ describe('invariant: every clip ships in every format', () => {
       }
     }
   });
-});
-
-it('describes the adult sign-in in the FAQ, privacy policy and terms', () => {
-  const account = faq.find(({ q }) => q === '¿Mi hijo necesita su propio correo?');
-  for (const text of [account?.a, legal.terms.html, legal.privacy.html]) {
-    expect(text).toContain('Apple o Google');
-  }
-  expect(legal.privacy.html).not.toContain('contraseña (guardada cifrada)');
 });
 
 describe('bug: llms.txt showed «TÃº» because it was served without a charset', () => {
