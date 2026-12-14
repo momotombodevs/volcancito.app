@@ -131,9 +131,9 @@ export const pages: readonly Page[] = [
     path: '/imprimibles/',
     label: 'Fichas gratis para imprimir',
     crumb: 'Imprimibles',
-    title: 'Fichas para imprimir: vocales, sílabas y trazos',
+    title: 'Fichas para imprimir: vocales, sílabas y sumas',
     description:
-      'Hojas gratis en PDF para practicar en casa o en clase: vocales, sílabas ma me mi mo mu, trazo de letras y números, y fichas de Nicaragua para recortar.',
+      'Hojas gratis en PDF para casa o clase: vocales, abecedario, sílabas, oraciones, sumas y restas, trazo de letras y números, y fichas de Nicaragua.',
     og: { glyphs: 'a1', art: ['sacuanjoche', 'abeja'] },
   },
   {
@@ -146,12 +146,21 @@ export const pages: readonly Page[] = [
     og: { glyphs: 'aeio' },
   },
   {
+    path: '/imprimibles/abecedario/',
+    label: 'Abecedario para imprimir (PDF)',
+    crumb: 'Abecedario',
+    title: 'Abecedario para imprimir y trazar (PDF gratis)',
+    description:
+      'Veintisiete hojas gratis, una por letra con la ñ: la letra grande, dos dibujos con su palabra y cuatro filas para trazar con lápiz. Tamaño carta.',
+    og: { glyphs: 'abc', art: ['barco', 'casa'] },
+  },
+  {
     path: '/imprimibles/silabas/',
     label: 'Fichas de sílabas (PDF)',
     crumb: 'Sílabas',
     title: 'Fichas de sílabas para imprimir (PDF gratis)',
     description:
-      'Cinco hojas gratis con las sílabas de m, p, s, l y t: ma me mi mo mu, cada una con su palabra y un dibujo para leer en voz alta y escribir.',
+      'Diecisiete hojas gratis con las sílabas de cada consonante, de ma me mi mo mu a cha, lla y ña, cada una con su palabra para leer en voz alta y escribir.',
     og: { art: ['mano', 'mesa', 'mono', 'mula'] },
   },
   {
@@ -162,6 +171,24 @@ export const pages: readonly Page[] = [
     description:
       'Cuatro hojas gratis para trazar los números del 1 al 9 y las letras m, p, s, l, t, n, d, b, c y f, empezando en el punto rojo. Tamaño carta.',
     og: { glyphs: '19mp' },
+  },
+  {
+    path: '/imprimibles/oraciones/',
+    label: 'Oraciones para leer y copiar (PDF)',
+    crumb: 'Oraciones',
+    title: 'Oraciones para leer y copiar (PDF gratis)',
+    description:
+      'Treinta y dos oraciones cortas con dibujo para leer y copiar en casa o en primer grado: «El sol brilla», «Mamá hace gallo pinto rico». Tamaño carta.',
+    og: { art: ['sol', 'gallo-pinto', 'garrobo'] },
+  },
+  {
+    path: '/imprimibles/sumas-y-restas/',
+    label: 'Sumas y restas para imprimir (PDF)',
+    crumb: 'Sumas y restas',
+    title: 'Sumas y restas para niños (PDF gratis)',
+    description:
+      'Quince sumas y diez restas hasta 10 con dibujos para contar. En las restas, tu hijo tacha los que se van y cuenta los que quedan. Gratis y tamaño carta.',
+    og: { glyphs: '5', art: ['mango', 'limon', 'estrella'] },
   },
   {
     path: '/imprimibles/palabras-de-nicaragua/',

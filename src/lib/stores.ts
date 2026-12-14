@@ -1,3 +1,5 @@
+import { site } from './site';
+
 export type StoreId = 'googlePlay' | 'appStore';
 
 type Store = { name: string; devices: string[]; os: string[] } & (
@@ -63,4 +65,21 @@ export function installUrl(store: { id: StoreId; url: string }, campaign: string
     }).toString(),
   );
   return url.toString();
+}
+
+export const appLink = (campaign: string) =>
+  `${site.url}/app?${new URLSearchParams({ c: campaign })}`;
+
+const SAFE_CAMPAIGN = /^[a-z0-9-]{1,40}$/;
+
+export function storeFor(userAgent: string | null, campaign: string) {
+  const ua = userAgent ?? '';
+  const id: StoreId | null = /android/i.test(ua)
+    ? 'googlePlay'
+    : /iphone|ipad|ipod/i.test(ua)
+      ? 'appStore'
+      : null;
+  const store = availableStores.find((item) => item.id === id);
+  if (!store) return `${site.url}/#descargar`;
+  return installUrl(store, SAFE_CAMPAIGN.test(campaign) ? campaign : 'qr');
 }
