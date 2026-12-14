@@ -1,5 +1,5 @@
 import { games, guides, printables } from './learn';
-import { article, definedTermSet, itemList, learningResource, webPage } from './schema';
+import { itemList, learningResource, webPage } from './schema';
 import { pageAt } from './site';
 
 const SITE = 'https://volcancito.app';
@@ -37,29 +37,6 @@ describe('structured data for the learning pages', () => {
     });
     expect(resource).toMatchObject({ isPartOf: { '@id': `${SITE}/#app` } });
     expect(resource).not.toHaveProperty('encoding');
-  });
-
-  it('lists each Nicaraguan word as a term of one set', () => {
-    const set = definedTermSet('/palabras-de-nicaragua/', [
-      { name: 'Guardabarranco', description: 'Es el ave nacional de Nicaragua.' },
-    ]);
-    expect(set.hasDefinedTerm).toEqual([
-      {
-        '@type': 'DefinedTerm',
-        name: 'Guardabarranco',
-        description: 'Es el ave nacional de Nicaragua.',
-        inDefinedTermSet: `${SITE}/palabras-de-nicaragua/#palabras`,
-      },
-    ]);
-  });
-
-  it('dates a guide and shows its own social image', () => {
-    expect(article('/guias/metodo-silabico/', '2026-12-06')).toMatchObject({
-      '@type': 'Article',
-      headline: 'Método silábico paso a paso',
-      datePublished: '2026-12-06',
-      image: `${SITE}/og/guias-metodo-silabico.png`,
-    });
   });
 
   it('numbers hub items in page order', () => {

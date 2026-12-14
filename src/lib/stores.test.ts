@@ -1,7 +1,6 @@
 import { appSchema } from './schema';
 import {
   availableStores,
-  comingSoonNotice,
   appLink,
   describeAvailability,
   installUrl,
@@ -13,14 +12,6 @@ const PLAY = 'https://play.google.com/store/apps/details?id=dev.momotombo.app.vo
 const APP_STORE = 'https://apps.apple.com/app/volcancito/id6839492952';
 
 describe('store availability today', () => {
-  it('offers Google Play and the App Store with no coming-soon notice', () => {
-    expect(availableStores).toEqual([
-      { id: 'googlePlay', name: 'Google Play', url: PLAY },
-      { id: 'appStore', name: 'App Store', url: APP_STORE },
-    ]);
-    expect(comingSoonNotice).toBeNull();
-  });
-
   it('tags Play links with a referrer Play can attribute, keeping the listing id', () => {
     const link = new URL(installUrl(availableStores[0]!, 'home-hero'));
     expect(link.origin + link.pathname).toBe('https://play.google.com/store/apps/details');

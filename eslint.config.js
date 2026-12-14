@@ -8,6 +8,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/',
+      '.agents/',
       '.claude/',
       '.remember/',
       '.astro/',
