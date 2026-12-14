@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import appStoreBadge from '../assets/badges/app-store-es-mx.svg';
 import googlePlayBadge from '../assets/badges/google-play-es-419.png';
 import { availableStores, comingSoonNotice, installUrl, type StoreId } from '../lib/stores';
 
@@ -11,21 +12,27 @@ interface Props {
 
 const { campaign, eager = true } = Astro.props;
 
-const badges: Partial<Record<StoreId, { image: ImageMetadata; alt: string }>> = {
-  googlePlay: { image: googlePlayBadge, alt: 'Descargar en Google Play' },
+// Play's PNG has transparent padding (its artwork is ~77% of the image height) and Apple's SVG
+// has none, so the App Store badge is drawn shorter for both artworks to match.
+const badges: Record<StoreId, { image: ImageMetadata; alt: string; size: string }> = {
+  googlePlay: { image: googlePlayBadge, alt: 'Descargar en Google Play', size: 'h-12 lg:h-14' },
+  appStore: {
+    image: appStoreBadge,
+    alt: 'Descargar en el App Store',
+    size: 'h-[2.3rem] lg:h-[2.7rem]',
+  },
 };
 
-const links = availableStores.map((store) => {
-  const badge = badges[store.id];
-  if (!badge) throw new Error(`${store.name} is live but has no official badge in StoreBadges`);
-  return { href: installUrl(store, campaign), ...badge };
-});
+const links = availableStores.map((store) => ({
+  href: installUrl(store, campaign),
+  ...badges[store.id],
+}));
 ---
 
 <div class="items-[inherit] flex flex-col gap-3">
   {
     links.length > 0 && (
-      <ul class="flex flex-wrap gap-3" role="list" aria-label="Tiendas de descarga">
+      <ul class="flex flex-wrap items-center gap-3" role="list" aria-label="Tiendas de descarga">
         {links.map((link) => (
           <li>
             <a href={link.href} class="block rounded-[0.6rem]">
@@ -34,7 +41,7 @@ const links = availableStores.map((store) => {
                 alt={link.alt}
                 height={56}
                 densities={[1, 2]}
-                class="h-12 w-auto lg:h-14"
+                class={`${link.size} w-auto`}
                 loading={eager ? 'eager' : 'lazy'}
               />
             </a>

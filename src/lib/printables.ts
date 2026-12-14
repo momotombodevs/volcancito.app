@@ -32,7 +32,7 @@ export type Sheet = Op[];
 type Traces = Record<string, number[][][]>;
 const traces = content.traces as unknown as Traces;
 
-export const FOOTER_TEXT = 'Sigue practicando en Volcancito, gratis en Google Play.';
+export const FOOTER_TEXT = 'Sigue practicando en Volcancito, gratis en Google Play y el App Store.';
 
 export const artFor = (word: string) => {
   const id = word
@@ -66,7 +66,7 @@ function footer(slug: string): Op[] {
       x: margin,
       y: top + 46,
       size: 10,
-      text: 'Escanea el código o busca «Volcancito» en Google Play · volcancito.app',
+      text: 'Escanea el código o busca «Volcancito» en Google Play o el App Store · volcancito.app',
       font: 'body',
       color: MUTED,
     },

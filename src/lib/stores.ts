@@ -1,6 +1,6 @@
 export type StoreId = 'googlePlay' | 'appStore';
 
-type Store = { name: string; devices: string[]; os: string[]; trademark: string } & (
+type Store = { name: string; devices: string[]; os: string[] } & (
   { live: true; url: string } | { live: false }
 );
 
@@ -9,7 +9,6 @@ export const stores: Record<StoreId, Store> = {
     name: 'Google Play',
     devices: ['Android'],
     os: ['Android'],
-    trademark: 'Google Play y el logotipo de Google Play son marcas de Google LLC.',
     live: true,
     url: 'https://play.google.com/store/apps/details?id=dev.momotombo.app.volcancito',
   },
@@ -17,9 +16,8 @@ export const stores: Record<StoreId, Store> = {
     name: 'App Store',
     devices: ['iPhone', 'iPad'],
     os: ['iOS', 'iPadOS'],
-    trademark:
-      'Apple, el logotipo de Apple, iPhone y iPad son marcas de Apple Inc., registradas en EE. UU. y otros países. App Store es una marca de servicio de Apple Inc.',
-    live: false,
+    live: true,
+    url: 'https://apps.apple.com/app/volcancito/id6839492952',
   },
 };
 
@@ -43,7 +41,6 @@ export function describeAvailability(config: Record<StoreId, Store>) {
     ]
       .filter(Boolean)
       .join(' '),
-    trademarks: live.map((store) => store.trademark),
   };
 }
 
@@ -52,7 +49,6 @@ export const {
   comingSoon: comingSoonNotice,
   operatingSystem,
   devicesAnswer,
-  trademarks: storeTrademarks,
 } = describeAvailability(stores);
 
 export function installUrl(store: { id: StoreId; url: string }, campaign: string) {
